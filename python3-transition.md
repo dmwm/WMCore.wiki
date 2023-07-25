@@ -11,13 +11,13 @@ which would update all the files under the `bin/` directory from python2 to pyth
 
 Some useful grep commands to spot what needs to be updated is listed below:
 ```
-egrep -rI 'PY2|PY3|python' bin/* | grep -v 'env python'
-grep -I -r 'from future' bin/*
-grep -I -r 'from __future' bin/*
+egrep -rI 'PY2|PY3|python' * | grep -v 'env python'
+grep -I -r 'from future' *
+grep -I -r 'from __future' *
+grep -I -r 'from past' bin/*
 ```
 
 note that some scripts don't necessarily have the `.py` extension, so searching only for python files is an incomplete solution.
-
 
 ### How to drop py2 support
 
@@ -33,6 +33,7 @@ The second phase will require some development and the main steps will be
 - if using python 3.8.2, move to using pickle protocol 5 everywhere
   - i would suggest using everywhere [this variable](https://github.com/dmwm/WMCore/blob/fe7a36fe7629a004baf73225fbf644a34bd9d217/src/python/Utils/PythonVersion.py#L17) and fixing it to a specific number, so that we do not encounter bad surprises when comp changes the runtime version.
 - remove `from __future__ import` statements
+- remove `from past import` statements
 - remove `from builtins import` statements
 - the following step means that we should also stop using `basestring`. it should be enough to
   - remove the `from past.builtins import basestring`
