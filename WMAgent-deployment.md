@@ -193,8 +193,7 @@ Watch for 'ORACLE_TNS' and 'RUCIO_ACCOUNT'
 
 Before executing the command check for the correct versions of:
 
-* agent tag: example "1.2.8"
-* deployment script tag: "HG1911c" check for the correct tag in the comments [here](https://github.com/dmwm/WMCore/blob/master/deploy/deploy-wmagent.sh#L28)
+* agent tag: example "1.2.8" check for the correct tag in the comments [here](https://github.com/dmwm/WMCore/blob/master/deploy/deploy-wmagent.sh#L28)
 * team name: "production"
 * agent number: "13"
 
@@ -213,14 +212,13 @@ sh deploy-wmagent.sh -w $agentTag -d $depTag -t $teamName -n $agentNumber |tee -
 Or in case we need a patched deployment:
 
 ```
-depTag='HG2002h'
 agentTag='1.3.0'
 teamName=$(grep -i teamName config.py.$(date -I)|awk '{print $3}') && teamName=${teamName#\'} && teamName=${teamName%\'}
 agentNumber=$(grep -i agentNumber config.py.$(date -I)|awk '{print $3}')
 centServ=$(grep -i ReqMgr2ServiceURL config.py.$(date -I)|awk '{print $3}'); centServ=${centServ##*//} ;centServ=${centServ%%/*}
 patchNum="9439"
 
-sh deploy-wmagent.sh -w $agentTag -d $depTag -t $teamName -n $agentNumber -p "$patchNum" |tee -a /data/srv/deployment.log.$(date -I) 
+sh deploy-wmagent.sh -w $agentTag -t $teamName -n $agentNumber -p "$patchNum" |tee -a /data/srv/deployment.log.$(date -I) 
 ```
 
 Watch out for errors. Need to go through every step in the installation and confirm that  it finished with no errors. Especially the parts related to CouchDB
