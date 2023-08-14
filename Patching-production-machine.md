@@ -70,3 +70,21 @@ $manage execute-agent wmcoreD --restart --components=DBS3Upload,JobCreator'; don
 ``` 
 
 check the stdout and make sure the patch was properly applied and components were restarted.
+
+
+## Copying a new CERN service certificate to all nodes in bulk
+
+For testbed agents, we need to log in to one of the testbed WMAgent nodes (e.g. vocms0192) with the cmst1 user (by typing the password, such that a kerberos token is created). The commands below assume that the new CERN service certificate is provided in AFS (usually Christoph Wissing) and that we want to restart the agent getting the new certificate. NOTE that the list of vocms nodes need to be updated.
+```
+for h in vocms0{xxx,yyy}; do echo ""; ssh cmst1@$h 'source /data/admin/wmagent/env.sh;
+echo -e "\n\n   ********** Patching `hostname` ************";
+$manage stop-agent;
+$manage stop-services;
+rm -f servicecert.pem servicekey.pem;
+cp /afs/cern.ch/user/c/cmscert/transfer/servicecert-vocms0192.pem /data/certs/servicecert.pem;
+rm -f /data/certs/servicekey.pem;
+cp /afs/cern.ch/user/c/cmscert/transfer/servicekey-vocms0192.pem /data/certs/servicekey.pem;
+echo -e "\nSleeping 3 seconds ..." && sleep 3;
+$manage start-services;
+$manage start-agent'; done
+```
