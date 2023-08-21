@@ -44,15 +44,18 @@ Possible responsibilities agreed upon in the past, but ones which could not fit 
    The more broad responsibilities of every developer in the WMCore team are listed in the following wiki: https://github.com/dmwm/WMCore/wiki/WMCore-developer-responsibilities
 
 ## Channels to follow:
- * **Slack channels:**
+ * **Slack channels:** (DEPRECATED)
    * P&R (cms-compops-pnr.slack.com) - actively watching the `#wmcore-support` channel 
    * WMCore (cms-dmwm.slack.com) - actively watching all channels. Special attention to:
      * `#tier0-dev`: to communicate with the T0 team
      * `#wmcore-rucio`: to communicate with a very small set of the DM experts
      * `#wmagent-dev`: our internal communication (it should be followed even when you are not on shift). 
    * Rucio (rucio.slack.com) - passively (only when tagged) watching `#cms`, `#cms-ops` and `#cms-consistency`
- * **Mattermost channels:**
-   * `DMWM` is a must - https://mattermost.web.cern.ch/cms-o-and-c/channels/dmwm
+ * **Mattermost channels under the CMS O&C organization:**
+   * `DMWM`: the WM team is expected to follow this [dmwm](https://mattermost.web.cern.ch/cms-o-and-c/channels/dmwm) channel in a daily basis, regardless of being on shift duty or not.
+   * `WM Dev`: the WM team is expected to follow this [wm_dev](https://mattermost.web.cern.ch/cms-o-and-c/channels/wm-dev) channel in a daily basis to stay up-to-date with developments involving the WM system.
+   * `WM Ops`: the WM developer on shift is expected to be the first line of contact through this [wm_ops](https://mattermost.web.cern.ch/cms-o-and-c/channels/wm-ops) channel. It's advised to monitor this at least twice a day. Nonetheless, it is recommended to have the WM team following this as well to be on top of potentially operational issues.
+   * `WM Team`: the [wm_team](https://mattermost.web.cern.ch/cms-o-and-c/channels/wm-team) channel is private and dedicated only to the core WM developers. Please also use this channel for sharing meeting summaries with the rest of the team. The WM team is expected to follow it in a daily basis as well.
    * Everything else that may concern us in the O&C group (e.g. SI..) - people are used to tag us explicitly if we are needed somewhere
 
 * **Email groups:** (in case meetings are cancelled, changed, etc and e.g.: the announcement was not sent via slack)
@@ -62,7 +65,7 @@ Possible responsibilities agreed upon in the past, but ones which could not fit 
 ## Meetings to follow:
  * **Monday:**
    * WMCore - 16:00 CERN Time: [indico](https://indico.cern.ch/event/1189118/)
-   * CompOPS - 17:00 CERN Time: [indico](https://indico.cern.ch/event/1190535/)
+   * CompOps - 17:00 CERN Time: [indico](https://indico.cern.ch/event/1190535/)
  * **Tuesday:**
    * T0 - 14:00 CERN Time (first ~15min only): [twiki page](https://twiki.cern.ch/twiki/bin/view/CMS/Tier0CoordinationWeeklyMeeting) 
  * **Wednesday:**
