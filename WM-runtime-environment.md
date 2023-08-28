@@ -1,5 +1,3 @@
-[rename it to "WM runtime environment"]
-
 # Overview
 This wiki documents the worker node environment required and used by WM central production (and T0) jobs.
 
