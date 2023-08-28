@@ -15,7 +15,7 @@ This stack has been deployed in CVMFS (by the CMSSW team and Shahzad) under the 
 /cvmfs/cms.cern.ch/COMP/slc7_amd64_gcc630/
 ```
 
-Note that most of the other OS + ARCH areas actually come from a symlink made to a given CMSSW area, thus potentially changing the version of python 3 (3.6.4 for RHEL6, 3.8.2 for RHEl7 and RHEL8, 3.9.6 for RHEL9). This is clearly not ideal because we do not have full control of the python environment used on the worker nodes, which is currently dependent solely of the ScramArch requested by a workflow/job. 
+Note that most of the other OS + ARCH areas actually come from a symlink made to a given CMSSW area, thus potentially changing the version of python 3 (3.6.4 for RHEL6, 3.8.2 for RHEL7 and RHEL8, 3.9.6 for RHEL9). This is clearly not ideal because we do not have full control of the python environment used on the worker nodes, which is currently dependent solely of the ScramArch requested by a workflow/job. 
 
 
 ## Future runtime environment
@@ -35,6 +35,17 @@ The next steps in order to materialize this are:
 4) define which third-party python libraries are required
 5) define a `cmsdist` branch for these changes (as python3 needs to be compiled)
 6) update the WMCore [submit_py3.sh](https://github.com/dmwm/WMCore/blob/master/etc/submit_py3.sh) script to start using this new area.
+
+
+## Code shipped from WMAgent to the worker node
+
+For each grid job, a job sandbox is transferred from WMAgent/schedd to the worker node. The sandbox file is created by the WorkQueueManager component whenever a workflow gets acquired by the agent. It is compressed and named after the workflow name, e.g.: amaltaro_TC_EL8_JSON_Agent222_Val_230725_201934_7906-Sandbox.tar.bz2 and it is composed of the following:
+* the WMCore [Utils](https://github.com/dmwm/WMCore/tree/master/src/python/Utils) sub-package 
+* the WMCore [PSetTweaks](https://github.com/dmwm/WMCore/tree/master/src/python/PSetTweaks) sub-package
+* the actual workflow WMSandbox, which contains the workflow specific construction, including: WMWorkload.pkl, each task PSet.py configuration, the pileup_config.json if needed.
+* lastly, it also contains further WMCore libraries that are zipped and named as WMCore.zip. This package in unzipped and added to the PYTHONPATH. Currently, this file contains the whole [WMCore](https://github.com/dmwm/WMCore/tree/master/src/python/WMCore) sub-package, making it challenging to remove the python `future` dependency.
+
+As of now, the average size of this job sandbox is of 3.1MB, but it largely depends on the pileup dataset being used in the workflow, which could add some 10s of MBs to the sandbox.
 
 
 ## The main job executable bash script
