@@ -72,28 +72,23 @@ Type "help", "copyright", "credits" or "license" for more information.
 'Linux-3.10.0-1160.92.1.el7.x86_64-x86_64-with-glibc2.2.5'
 ```
 
-In this script, the job object is [unpacked](https://github.com/dmwm/WMCore/blob/master/etc/submit_py3.sh#L196) via the [Unpacker.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Unpacker.py) runtime script (running with that python version). This creates the job directory, unpacks the sandbox and setups the environment such that the job can be [called](https://github.com/dmwm/WMCore/blob/master/etc/submit_py3.sh#L210) using the [Startup](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Startup.py) runtime script, which will also use the same python version. E.g.:
+In this script, the job object is [unpacked](https://github.com/dmwm/WMCore/blob/a857ffe6964801bed809b266e0c53f242124a284/etc/submit_py3.sh#L196) via the [Unpacker.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Unpacker.py) runtime script (running with that python version). This creates the job directory, unpacks the sandbox and setups the environment such that the job can be [called](https://github.com/dmwm/WMCore/blob/a857ffe6964801bed809b266e0c53f242124a284/etc/submit_py3.sh#L210) using the [Startup](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Startup.py) runtime script, which will also use the same python version. E.g.:
 ```
 /cvmfs/cms.cern.ch/COMP/rhel7_x86_64/external/python3/3.8.2-comp/bin/python3 Startup.py
 ```
 
 ## The CMSSW executor prescripts
 
-Startup.py above bootstraps the job and [executes](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Startup.py#L41) it 
-  - The [execution method](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/WMTask.py#L364-L365) will look and use the proper executor to run [here](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/ExecuteMaster.py#L72) (e.g.: the [CMSSW executor](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py))
+Startup.py above bootstraps the job and [executes](https://github.com/dmwm/WMCore/blob/993c5646efc33796040552fa18dd5d4ad65d5be9/src/python/WMCore/WMRuntime/Startup.py#L43) it. The [execute method](https://github.com/dmwm/WMCore/blob/21df7dc365c1065b3dc688df0d7320c9f2a22e4c/src/python/WMCore/WMSpec/WMTask.py#L393-L405) will look and use the proper executor to run [here](https://github.com/dmwm/WMCore/blob/3dbb1933104a270eb884b2fbe79acc9a763a24fc/src/python/WMCore/WMSpec/Steps/ExecuteMaster.py#L74) (e.g.: the [CMSSW executor](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py))
 
-For a CMSSW executor, prescripts are added [here](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L86) and looked [here](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/ExecuteMaster.py#L128), being [SetupCMSSWPset](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py) the only one added by this method at present.
+For a CMSSW executor, prescripts are added in [pre](https://github.com/dmwm/WMCore/blob/2e6a63dbd00fb89e56ec02fb20f3c974cc2d59d6/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L94) and looked [doExecution](https://github.com/dmwm/WMCore/blob/3dbb1933104a270eb884b2fbe79acc9a763a24fc/src/python/WMCore/WMSpec/Steps/ExecuteMaster.py#L130), being [SetupCMSSWPset](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py) the only one added by this method at present.
 
-The `SetupCMSSWPset.py` runtime script is called via another script: ScriptInvoke.
-The python version used here set in Scram.py.
+The `SetupCMSSWPset.py` runtime script is called via another script [ScriptInvoke](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/ScriptInvoke.py).
+The Scram call is executed with the COMP python version and the job is configured according to the initial bash script wrapper, as shown in this [Scram.__call__](https://github.com/dmwm/WMCore/blob/178cd893517005d58d91f47e6884f0cfd3c44e88/src/python/WMCore/WMRuntime/Tools/Scram.py#L384-L397) block.
 
-https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Tools/Scram.py#L384-L394
-
-One could easily add a block above to run e.g.: python3.6 when available. 
-The python version coming from Scram.py is stored in `sys.executable` and called [HERE](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L198-L201) 
+The python version coming from Scram.py is stored in `sys.executable` and called [HERE](https://github.com/dmwm/WMCore/blob/2e6a63dbd00fb89e56ec02fb20f3c974cc2d59d6/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L233) 
 
 The command invoked looks like this:
-
 ```
 /cvmfs/cms.cern.ch/slc7_amd64_gcc700/cms/cmssw-patch/CMSSW_10_6_11_patch1/external/slc7_amd64_gcc700/bin/python2.7 -m WMCore.WMRuntime.ScriptInvoke WMTaskSpace.cmsRun1 SetupCMSSWPset
 ```
