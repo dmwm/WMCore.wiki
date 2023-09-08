@@ -49,6 +49,7 @@ One example of this structure could be:
 
 For completeness, a definition of the allowed workqueue elements can be found [HERE](https://github.com/dmwm/WMCore/blob/9e88ab07bc91e43641332a78b8980ccc0b521d8d/src/python/WMCore/WorkQueue/DataStructs/WorkQueueElement.py#L14-L15).
 
+
 ## Logic for the workqueue element update
 
 WMAgent updates the workqueue elements in the local database, which then relies on the database replication in order to have the updates propagated all the way to the global workqueue element.
@@ -62,12 +63,21 @@ The source code logic for these updates is described as follows:
 
 The default polling cycle for `WorkQueueManagerCleaner` is 10min, so agents should be updating element statuses and completion in a fairly short basis.
 
-Note that the subscription completion rate is not expanded here, even though it would be interesting to learn how exactly that is calculated.
-
 A summary of how each database gets updated is:
  * Global workqueue: `SubscriptionId` is always None; while `PercentSuccess` and `PercentCompleted` gets updated throughout the lifetime of the workflow via database replication (update is actually performed on the local document). 
  * Local workqueue: `SubscriptionId` is properly set to the id in WMBS; but `PercentSuccess` and `PercentCompleted` are actually not updated (maybe only in the End policy?)
  * Local workqueue_inbox: `SubscriptionId` is always None; while `PercentSuccess` and `PercentCompleted` gets updated throughout the lifetime of the element.
+
+
+## Logic for the subscription completion
+
+As mentioned above, the agent is responsible for calculating the workqueue element completion and success rate. This is performed by the `WorkQueueManagerCleaner` thread, which belongs to the `WorkQueueManager` component of the agent. 
+In short, each workqueue element is associated to a given subscription, which have one or many job groups, it also has jobs in the `wmbs_job` table. The agent checks the outcome of every single job and then calculates the execution completion and success rate of the subscription (same as the workqueue element in this case).
+
+The source code logic for this is as follows:
+1. The `performSyncAndCancelAction` method calls the `getWMBSSubscriptionStatus` method, in [WorkQueue/WorkQueue.py#L737](https://github.com/dmwm/WMCore/blob/9e88ab0/src/python/WMCore/WorkQueue/WorkQueue.py#L737)
+2. Which then executes the `wmbsSubscriptionStatus` method, from [WorkQueue/WMBSHelper.py#L36](https://github.com/dmwm/WMCore/blob/9e88ab07bc91e43641332a78b8980ccc0b521d8d/src/python/WMCore/WorkQueue/WMBSHelper.py#L36)
+3. Finally executing the [Monitoring/SubscriptionStatus.py](https://github.com/dmwm/WMCore/blob/9e88ab07bc91e43641332a78b8980ccc0b521d8d/src/python/WMCore/WMBS/MySQL/Monitoring/SubscriptionStatus.py) DAO, fetching all the subscriptions and calculating their completion.
 
 
 ## Alternatives for continuous deletion
