@@ -74,6 +74,10 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[Prometheus AlertManager wrapper APIs | Prometheus-AlertManager-wrapper-APIs]]
 * [[Monitoring of CMSWEB services with Prometheus AlertManager | Monitoring-of-CMSWEB-services-with-Prometheus-AlertManager]]
 
+## Data Management related documentation
+* [[Rucio rules created within the WM system | Rucio-rules-created-by-WM]]
+* [[Continuous input data deletion in Rucio | Using-workqueue-for-continuous-input-block-deletion]]
+
 ## Trouble shooting
 * [[WMAgent/ReqMgr/WorkQueue trouble shooting | trouble shooting]]
 
