@@ -79,3 +79,9 @@ There are multiple ways to design and implement a continuous input data deletion
 An alternative candidate for the WMAgent architecture would be to, create a new component similar to `WorkQueueManager`, move the thread `WorkQueueManagerCleaner` to this new component and create a new thread to perform the continuous input data deletion followed by local workqueue_inbox removal.
 
 Note that there is no need to evaluate these elements as often as they are at the moment (every 10 minutes). Executing this logic once or twice a day would suffice.
+
+## Points of concern
+
+One of the concerns with this mechanism would be the check for uniqueness. In other words, provided a fully and successfully processed element, should we check if there is any other workflow using the same input data that is now eligible for deletion? The answer is likely yes, and in this case we would have to query ReqMgr2 to see which other workflows are using the same input data. If it is an ACDC/Resubmission workflow, then we can probably disregard it and proceed with the input data deletion.
+
+A second concern with this mechanism is whether we can actually delete local workqueue_inbox elements for successfully deleted input data. Blocks already acquired by the Global WorkQueue are stored in the global workqueue_inbox database and we (Alan) believe that it would cause no issues for the workflow processing and completion. If it does, alternatives that we can explore are (a) not delete the local workqueue_inbox elements upon successful input data deletion; (b) or to actually create a new boolean WorkQueueElement field to keep track of this deletion.
