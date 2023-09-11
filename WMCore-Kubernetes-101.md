@@ -83,6 +83,8 @@ docker build -t registry.cern.ch/cmsweb/dmwm-base:pypi-20230110 pypi/dmwm-base
 docker push registry.cern.ch/cmsweb/dmwm-base:pypi-20230110
 ```
 
+### Docker images: retention policy
+Our images are uploaded to registry.cern.ch which has different policies for stable and non stable images. The stable images are subject of 1 year retention policy and all others can stay around few months, their clean-up is done by CERN IT and is based on current quota of CMSWEB group over there. Please refer to this Jira [ticket](https://its.cern.ch/jira/browse/CMSKUBERNETES-241) for more information.
 
 # Services configuration
 On what concerns the services configuration and secret files, stored in the [services_config](https://gitlab.cern.ch/cmsweb-k8s/services_config) repository, there are different branches for different service level, such as:
