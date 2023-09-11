@@ -363,3 +363,6 @@ In k8s the pod is re-usable entity, i.e. it can be created dynamically, it can b
 - [storages](https://github.com/dmwm/CMSKubernetes/tree/master/kubernetes/cmsweb/storages) manifest files
 - [services](https://github.com/dmwm/CMSKubernetes/tree/master/kubernetes/cmsweb/services) manifest files
 In particular, please see `#PROD#` sections in [reqmgr2.yaml](https://github.com/dmwm/CMSKubernetes/blob/master/kubernetes/cmsweb/services/reqmgr2.yaml) manifest file.
+
+### Stables images on k8s cluster
+Please note that all images we upload to registry.cern.ch have different retention policy depending on our CMSWEB quota. For regular images it is set up to three months, while for stable images (those with `-stable` suffix) will be kept for about 1 year. The actual policy should be always clarified and confirmed with CMSWEB group who in terms will  clarify it with CERN IT k8s team. Therefore, for all our production services we should create an image with `-stable` suffix, upload it to registry.cern.ch and use it on production cluster.
