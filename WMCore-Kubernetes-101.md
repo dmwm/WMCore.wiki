@@ -84,7 +84,9 @@ docker push registry.cern.ch/cmsweb/dmwm-base:pypi-20230110
 ```
 
 ### Docker images: retention policy
-Our images are uploaded to registry.cern.ch which has different policies for stable and non stable images. The stable images are subject of 1 year retention policy and all others can stay around few months, their clean-up is done by CERN IT and is based on current quota of CMSWEB group over there. Please refer to this Jira [ticket](https://its.cern.ch/jira/browse/CMSKUBERNETES-241) for more information.
+Our images are uploaded to registry.cern.ch which has different policies for stable (which should have `-stable` suffix) and non stable images. The stable images are subject of 1 year retention policy and all others can stay around few months, their clean-up is done by CERN IT and is based on current quota of CMSWEB group over there. Please refer to this Jira [ticket](https://its.cern.ch/jira/browse/CMSKUBERNETES-241) for more information.
+
+Therefore, for all our production services we should create an image with `-stable` suffix, upload it to registry.cern.ch and use it on production cluster.
 
 # Services configuration
 On what concerns the services configuration and secret files, stored in the [services_config](https://gitlab.cern.ch/cmsweb-k8s/services_config) repository, there are different branches for different service level, such as:
@@ -366,5 +368,3 @@ In k8s the pod is re-usable entity, i.e. it can be created dynamically, it can b
 - [services](https://github.com/dmwm/CMSKubernetes/tree/master/kubernetes/cmsweb/services) manifest files
 In particular, please see `#PROD#` sections in [reqmgr2.yaml](https://github.com/dmwm/CMSKubernetes/blob/master/kubernetes/cmsweb/services/reqmgr2.yaml) manifest file.
 
-### Stables images on k8s cluster
-Please note that all images we upload to registry.cern.ch have different retention policy depending on our CMSWEB quota. For regular images it is set up to three months, while for stable images (those with `-stable` suffix) will be kept for about 1 year. The actual policy should be always clarified and confirmed with CMSWEB group who in terms will  clarify it with CERN IT k8s team. Therefore, for all our production services we should create an image with `-stable` suffix, upload it to registry.cern.ch and use it on production cluster.
