@@ -358,3 +358,8 @@ Since it does not use the standard cmsweb tag, we need to deploy it with the "la
 ./scripts/deploy-srv.sh ms-output-mongo latest
 ```
 
+### Storage persistency within single POD
+In k8s the pod is re-usable entity, i.e. it can be created dynamically, it can be deleted if something goes wrong, etc. Said that, developers should be aware that if their service should persist some information, either logs or data or anything else through pod cycles they should request persistent storage from CMSWEB group and add it to their manifest files. For concrete case how to implement people can refer to CMSKubernetes repo and pick up any service we deploy on production cluster which always persist our logs into persistent storage, see
+- [storages](https://github.com/dmwm/CMSKubernetes/tree/master/kubernetes/cmsweb/storages) manifest files
+- [services](https://github.com/dmwm/CMSKubernetes/tree/master/kubernetes/cmsweb/services) manifest files
+In particular, please see `#PROD#` sections in [reqmgr2.yaml](https://github.com/dmwm/CMSKubernetes/blob/master/kubernetes/cmsweb/services/reqmgr2.yaml) manifest file.
