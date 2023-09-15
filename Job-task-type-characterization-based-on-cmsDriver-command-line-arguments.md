@@ -71,4 +71,5 @@ In addition to that, `--data` and `--mc` arguments define whether this is data o
 Not for stepChain workflows, we would read all the configFiles associated to the job and join all the relevant physics types, followed by a comma.
 
 Related issues:
+
 [11711](https://github.com/dmwm/WMCore/issues/11711)
