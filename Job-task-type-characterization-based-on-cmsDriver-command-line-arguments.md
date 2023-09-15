@@ -20,7 +20,55 @@ Hence, the motivation to use a different source to characterize these physics ta
 The following wiki documents how to characterize a physics job task type, based on the cmsDriver command line arguments used to produce such production/processing job.
 
 ## cmsDriver command line arguments structure
+With each cmssw request, a configFile with the pset is uploaded to the ReqMgr2 service.
 
+For example:
+https://cmsweb.cern.ch/couchdb/reqmgr_config_cache/b5800d7a387fa74d27c957e2ddbd4853/configFile
+
+This config file has some meta data included in comments like the following:
+
+```
+# Auto generated configuration file
+# using: 
+# Revision: 1.19 
+# Source: /local/reps/CMSSW/CMSSW/Configuration/Applications/python/ConfigBuilder.py,v 
+# with command line options: --python_filename PPS-Run3Winter22SIM-00018_1_cfg.py --eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM --fileout file:PPS-Run3Winter22SIM-00018.root --conditions 122X_mcRun3_2021_realistic_v9 --beamspot Run3RoundOptics25ns13TeVLowSigmaZ --step SIM --geometry DB:Extended --filein file:PPS-Run3Winter22pLHEGEN-00004.root --era Run3 --no_exec --mc -n 1511
+import FWCore.ParameterSet.Config as cms
+```
+
+## Characterization of physics task types based on the cmsDriver arguments
+
+We can therefore get the command line options above by reading the first few lines in each configFile and use these parameters to characterize the physics task type.
+
+After testing the different parameters, the basic classification and mapping can be done as followed:
+
+- step argument -> physics type name
+- GEN -> GEN
+- SIM -> SIM
+- DIGI -> DIGI
+- RECO -> RECO
+- PAT -> MINIAOD
+- NANO -> NANOAOD
+
+Meaning, if we find: `--step GEN,somethingelse,SIM,HLT` , then the step produced would be simply:  `GEN,SIM`.
+
+In addition to that, we can characterize if there is pileup configurations in the DIGI step. This is based in the comments from:
+https://github.com/cms-sw/cmssw/issues/42587#issuecomment-1697977062
+
+Where we split the DIGI step in 3 sub-categories:
+
+- DIGI:no_pileup
+There is no `--pileup`, `--pileup_input` arguments, or `DATAMIX` in the `--step` arguments
+
+- DIGI_premix
+It has `DATAMIX` in the `--step` argument and also a `--datamix` argument. Also, there is a `--pileup_input` argument
+
+- DIGI_classical_mix
+The ire is `--datamix` or `DATAMIX` in the `--step` argument, but it has -`-pileup` and `--pileup_input` in the arguments.
+
+In addition to that, `--data` and `--mc` arguments define whether this is data or MC. If not present, it is MC by default.
+
+Not for stepChain workflows, we would read all the configFiles associated to the job and join all the relevant physics types, followed by a comma.
 
 Related issues:
 [11711](https://github.com/dmwm/WMCore/issues/11711)
