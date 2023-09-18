@@ -88,6 +88,10 @@ Our images are uploaded to registry.cern.ch which has different policies for sta
 
 Therefore, for all our production services we should create an image with `-stable` suffix, upload it to registry.cern.ch and use it on production cluster.
 
+Here is current list of rules:
+- in all the repositories, for all the images tagged as stable, retain the most recently pushed # of artifacts, where # = 3.
+- in all the repositories, for all the images not tagged as stable, retain the articles pushed within 180 days.
+
 # Services configuration
 On what concerns the services configuration and secret files, stored in the [services_config](https://gitlab.cern.ch/cmsweb-k8s/services_config) repository, there are different branches for different service level, such as:
 * `prod`: this branch contains configuration and secrets for the **production** cluster.
