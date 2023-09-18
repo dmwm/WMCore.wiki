@@ -35,7 +35,7 @@ Some of the common TAPE rule attributes are:
 
 For the TAPE output data placement, an unique TAPE endpoint is selected for all the output containers in a given workflow. In short, its logic is:
 1. calculate the total required space for all of the eligible output containers of the workflow;
-2. using this total volume, this RSE expression `"rse_type=TAPE\(cms_type=test|rse=T1_RU_JINR_Tape)"` and the `ddm_quota` attribute (the weight attribute), one TAPE endpoint is "randomly" selected.
+2. using this total volume, this RSE expression `"rse_type=TAPE&wmcore_output_tape=True\cms_type=test"` and the `ddm_quota` attribute (the weight attribute), one TAPE endpoint is "randomly" selected.
 
 Some of the common TAPE rule attributes are:
 * `activity`: Production Output
