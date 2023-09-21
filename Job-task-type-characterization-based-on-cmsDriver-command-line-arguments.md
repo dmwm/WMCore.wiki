@@ -56,20 +56,14 @@ In addition to that, we can characterize if there is pileup configurations in th
 https://github.com/cms-sw/cmssw/issues/42587#issuecomment-1697977062
 
 Where we split the DIGI step in 3 sub-categories:
+- `DIGI_no_pileup`: There is no `--pileup`, `--pileup_input` arguments, or `DATAMIX` in the `--step` arguments
 
-- DIGI:no_pileup
-There is no `--pileup`, `--pileup_input` arguments, or `DATAMIX` in the `--step` arguments
+- `DIGI_premix`: It has `DATAMIX` in the `--step` argument and also a `--datamix` argument. Also, there is a `--pileup_input` argument
 
-- DIGI_premix
-It has `DATAMIX` in the `--step` argument and also a `--datamix` argument. Also, there is a `--pileup_input` argument
-
-- DIGI_classical_mix
-The ire is `--datamix` or `DATAMIX` in the `--step` argument, but it has -`-pileup` and `--pileup_input` in the arguments.
+- `DIGI_classical_mix`: There is `--datamix` or `DATAMIX` in the `--step` argument, but it has -`-pileup` and `--pileup_input` in the arguments.
 
 In addition to that, `--data` and `--mc` arguments define whether this is data or MC. If not present, it is MC by default.
 
-Not for stepChain workflows, we would read all the configFiles associated to the job and join all the relevant physics types, followed by a comma.
+Note that for StepChain workflows, we would read all the configFiles associated to the job and join all the relevant physics types, thus providing a comma separated string with all the physics types.
 
-Related issues:
-
-[11711](https://github.com/dmwm/WMCore/issues/11711)
+Related issues: [11711](https://github.com/dmwm/WMCore/issues/11711)
