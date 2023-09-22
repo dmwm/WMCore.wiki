@@ -85,7 +85,18 @@ Physics types:
 - NANOAOD
 - UNKNOWN
 
-And a combination of them. E.g.: For taskChain, jobs with: `GEN,SIM` would be a common combination. For stepChain jobs, a full MC chain with `"GEN,SIM,DIGI_premix,RECO,MINIAOD,NANOAOD"` is also possible. 
-
 If a specific Pset does not contain any of the relevant physics steps, then it is tagged as `UNKNOWN`.
+Keep in mind that taskChain workflows will address one Pset configuration per job, while stepChain can handle several Psets configs per job.
+Hence, a combination of the physics types above is possible. E.g.: For taskChain, jobs with: `GEN,SIM` would be a common combination for a single pset configuration. 
+
+For stepChain jobs, one could have several steps per job, each with a Pset configuration, which will be joined with commas in the same classad. For example, a stepChain workflow job with. These are recorded in the configuration with an attribute called `stepPhysicsType` and in the end, the `CMS_extendedJobType` classad joins all the `stepPhysicsType` attributes from the step with commas. For example:
+
+A stepChain workflow job with 3 steps where:
+
+- step1.stepPhysicsType = GEN,SIM
+- step2.stepPhysicsType = DIGI_nopileup
+- step3.stepPhysicsType = RECO,MINIAOD,NANOAOD
+
+would create the following condor job ad `CMS_extendedJobType = "GEN,SIM,DIGI_nopileup,RECO,MINIAOD,NANOAOD"`. 
+
 Jobs executing non-physics tasks (e.g.: Merge, LogCollect, etc), will just show `CMS_extendedJobType = undefined`.
