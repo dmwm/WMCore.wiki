@@ -67,3 +67,25 @@ In addition to that, `--data` and `--mc` arguments define whether this is data o
 Note that for StepChain workflows, we would read all the configFiles associated to the job and join all the relevant physics types, thus providing a comma separated string with all the physics types.
 
 Related issues: [11711](https://github.com/dmwm/WMCore/issues/11711)
+
+## List of physics types supported
+
+These physics types are supported in WMCore through a condor job classad called: `CMS_extendedJobType`.
+
+The following list shows the currently supported physics types that we report with the jobs:
+
+Physics types:
+- GEN
+- SIM
+- DIGI_no_pileup
+- DIGI_premix
+- DIGI_classical_mix
+- RECO
+- MINIAOD
+- NANOAOD
+- UNKNOWN
+
+And a combination of them. E.g.: For taskChain, jobs with: `GEN,SIM` would be a common combination. For stepChain jobs, a full MC chain with `"GEN,SIM,DIGI_premix,RECO,MINIAOD,NANOAOD"` is also possible. 
+
+If a specific Pset does not contain any of the relevant physics steps, then it is tagged as `UNKNOWN`.
+Jobs executing non-physics tasks (e.g.: Merge, LogCollect, etc), will just show `CMS_extendedJobType = undefined`.
