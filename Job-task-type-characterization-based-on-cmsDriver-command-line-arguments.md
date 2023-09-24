@@ -89,7 +89,7 @@ If a specific Pset does not contain any of the relevant physics steps, then it i
 Keep in mind that taskChain workflows will address one Pset configuration per job, while stepChain can handle several Psets configs per job.
 Hence, a combination of the physics types above is possible. E.g.: For taskChain, jobs with: `GEN,SIM` would be a common combination for a single pset configuration. 
 
-For stepChain jobs, one could have several steps per job, each with a Pset configuration, which will be joined with commas in the same classad. For example, a stepChain workflow job with. These are recorded in the configuration with an attribute called `stepPhysicsType` and in the end, the `CMS_extendedJobType` classad joins all the `stepPhysicsType` attributes from the step with commas. For example:
+For stepChain jobs, one could have several steps per job, each with a Pset configuration, which will be joined with commas in the same classad. These are recorded in the configuration with an attribute called `stepPhysicsType` and in the end, the `CMS_extendedJobType` classad joins all the `stepPhysicsType` attributes from the step with commas. For example:
 
 A stepChain workflow job with 3 steps where:
 
