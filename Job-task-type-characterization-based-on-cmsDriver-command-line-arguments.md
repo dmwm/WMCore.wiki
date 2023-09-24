@@ -58,9 +58,9 @@ https://github.com/cms-sw/cmssw/issues/42587#issuecomment-1697977062
 Where we split the DIGI step in 3 sub-categories:
 - `DIGI_no_pileup`: There is no `--pileup`, `--pileup_input` arguments, or `DATAMIX` in the `--step` arguments
 
-- `DIGI_premix`: It has `DATAMIX` in the `--step` argument and also a `--datamix` argument. Also, there is a `--pileup_input` argument
+- `DIGI_premixing`: It has `DATAMIX` in the `--step` argument and also a `--datamix` argument. Also, there is a `--pileup_input` argument
 
-- `DIGI_classical_mix`: There is `--datamix` or `DATAMIX` in the `--step` argument, but it has -`-pileup` and `--pileup_input` in the arguments.
+- `DIGI_classical_mixing`: There is `--datamix` or `DATAMIX` in the `--step` argument, but it has -`-pileup` and `--pileup_input` in the arguments.
 
 In addition to that, `--data` and `--mc` arguments define whether this is data or MC. If not present, it is MC by default.
 
@@ -78,8 +78,8 @@ Physics types:
 - GEN
 - SIM
 - DIGI:no_pileup
-- DIGI:premix
-- DIGI:classical_mix
+- DIGI:premixing
+- DIGI:classical_mixing
 - RECO
 - MINIAOD
 - NANOAOD
