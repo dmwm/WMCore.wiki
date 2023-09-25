@@ -77,9 +77,9 @@ The following list shows the currently supported physics types that we report wi
 Physics types:
 - GEN
 - SIM
-- DIGI:no_pileup
-- DIGI:premixing
-- DIGI:classical_mixing
+- DIGI_nopileup
+- DIGI_premix
+- DIGI_classicalmix
 - RECO
 - MINIAOD
 - NANOAOD
@@ -94,9 +94,9 @@ For stepChain jobs, one could have several steps per job, each with a Pset confi
 A stepChain workflow job with 3 steps where:
 
 - step1.stepPhysicsType = GEN,SIM
-- step2.stepPhysicsType = DIGI:no_pileup
+- step2.stepPhysicsType = DIGI_nopileup
 - step3.stepPhysicsType = RECO,MINIAOD,NANOAOD
 
-would create the following condor job ad `CMS_extendedJobType = "GEN,SIM,DIGI:no_pileup,RECO,MINIAOD,NANOAOD"`. 
+would create the following condor job ad `CMS_extendedJobType = "GEN,SIM,DIGI_nopileup,RECO,MINIAOD,NANOAOD"`. 
 
 Jobs executing non-physics tasks (e.g.: Merge, LogCollect, etc), will just show `CMS_extendedJobType = undefined`.
