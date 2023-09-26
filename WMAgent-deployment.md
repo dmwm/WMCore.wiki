@@ -253,24 +253,23 @@ rm /data/srv/*$(date -I)
    - [Testbed (cmsweb-testbed)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents)  
    - [Production (cmsweb)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases)
 
-### Change status in trello 
 
-Move the relevant card in the GitHub project [board](https://github.com/dmwm/WMCore/projects/5) from 'Fully drained' to 'Ready to start'.
 
-### Update twikies:
+### Current set of dev/testbed WMAgents
 
-### Current set of WMAgent node assignments
-- [vocms0192 (DMWM agent)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#vocms0192_DMWM_agent)
-- [vocms0193 (DMWM agent)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#vocms0193_DMWM_agent)
-- [vocms0260 (Todor agent - connected to tivanov-unit02 && ITB Pool)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#vocms0260_Todor_agent_connected)
-- [vocms0261 (Alan agent - alancc7-cloud1)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#vocms0261_Alan_agent_alancc7_clo)
-- [vocms0262 (Alan agent - testbed)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#vocms0262_Alan_agent_testbed)
-- [vocms0263 (Kenyi agent)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#vocms0263_former_Kenyi_s_agent_n)
-- [vocms0264 (Todor agent)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#vocms0264_Erik_agent)
-- [vocms0265 (Kenyi agent)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#vocms0265_Kenyi_agent)
-- [vocms0267 (CMS at Home)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#vocms0267_CMS_at_Home)
-- [vocms0290 (Todor agent - connected to cmsweb-testbed && global Pool)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#vocms0290_Todor_agent_connected)
-- [vocms0291 (Valentin agent)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#vocms0291_Valentin_agent)
-- [cmsgwms-submit1 (DMWM agent)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#cmsgwms_submit1_DMWM_agent)
-- [cmssrv217 (hepcloud testbed)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#cmssrv217_hepcloud_testbed)
-- [cmssrv620 (hepcloud testbed)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents#cmssrv620_hepcloud_testbed)
+| Node | Site | Responsible | Condor pool |
+| ---- | ---- | ----------- | ----------- |
+| vocms0192 | CERN | DMWM stable | Global |
+| vocms0193 | CERN | DMWM stable | Global |
+| vocms0260 | CERN | Todor | ITB |
+| vocms0261 | CERN | Alan | Global |
+| vocms0262 | CERN | Alan | ITB |
+| vocms0263 | CERN | Kenyi | ITB |
+| vocms0264 | CERN | Todor | ITB |
+| vocms0265 | CERN | Kenyi | Global |
+| vocms0267 | CERN | CMS@Home | CMS@Home |
+| vocms0290 | CERN | Todor | Global |
+| vocms0291 | CERN | Valentin | Global |
+| cmsgwms-submit1 | FNAL | DMWM stable | ITB |
+| cmssrv217 | FNAL | ??? | HEPCloud |
+| cmssrv620 | FNAL | ??? | HEPCloud |
