@@ -206,6 +206,16 @@ Each document is flatten according to simple rule, for all attributes which has 
 }
 ```
 
+## Creating pileup documents in a dev cluster
+Whenever a new development kubernetes cluster is created, we need to populate the MSPileup database with the pileup configurations that we use in the DMWM and Integration workflow test templates.
+
+To do that, you need to be in a node with the WMCore environment (e.g., an agent node). Next you need to download this file: https://github.com/dmwm/WMCore/blob/master/bin/adhoc-scripts/createPileupObjects.py, which will be used to parse a JSON file and inject pileup configuration documents into MSPileup. A pileup JSON file can be found under: https://github.com/dmwm/WMCore/blob/master/test/data/WMCore/MicroService/DataStructs/pileups_dev.json
+
+With all these pieces in place, you can execute it like:
+```
+python3 createPileupObjects.py --url=https://cmsweb-testXXX.cern.ch --fin=pileups_dev.json --inject
+```
+
 ## Open questions
 NOTE: this sub-section can be removed once we know these answers.
 
