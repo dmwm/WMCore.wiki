@@ -11,6 +11,8 @@ or the detailed instructions provided by the CMSWEB team:
 
 # Checklist
 
+**NOTE:** per agreement with CMSWEB group we should deploy on production k8s cluster only **stable** images. At the moment our CI/CD pipeline does not produce stable images, see [#11762](https://github.com/dmwm/WMCore/issues/11762), therefore a manual step is required to create such image
+
 When deploying WMCore services in the CMSWEB pre-production and/or production clusters, please make sure the following steps are performed:
 1. Ensure that all the relevant docker images have been successfully created and uploaded to the [CERN registry](https://registry.cern.ch/harbor/projects). Also make sure the required docker tag is available.
 2. Check whether all the relevant services configuration have been merged in the [services_config](https://gitlab.cern.ch/cmsweb-k8s/services_config) repository, under the correct branch.
