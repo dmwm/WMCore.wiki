@@ -1,5 +1,14 @@
 The WM central services are only accessible for users that are member of the `cms` virtual organization. In addition to that, some WM services also provide further fine-grain permissions which are based on CRIC roles. This wiki summarizes what services are those, what is the CRIC group and role, and what power is granted with such permissions.
 
+### Granting CRIC permissions
+
+As discussed in the JIRA ticket [CMSPROD-30](https://its.cern.ch/jira/browse/CMSPROD-30), some CRIC group/roles can now be granted through egroup lists, in order to facilitate the process for CompOps and PdmV. A summary of the CRIC roles and the egroup mapped to them is as follows:
+* `dataops : production-operator`: egroup called "cms-cric-dataops-production-operator" (named "CMS_DataOps_ProductionOperator_autosynced" in CRIC)
+* `reqmgr : data-manager`: egroup called "cms-cric-reqmgr-data-manager" (named "CMS_ReqMgr_DataManager_autosynced" in CRIC)
+
+These 2 new CRIC groups are automatically sync'ed from their equivalent egroups and the group/roles above are granted.
+Note that self-subscription is disabled for both egroups and an admin needs to manually approve any subscriptions. Admins of this egroup are stored in another egroup, called "cms-comp-ops-workflow-team-admin".
+
 ### Request Manager
 
 Request Manager allows for different actions based on the group/roles that a given person/DN has. The goal with these different roles is to limit which workflow status transitions are allowed for each client.
