@@ -2,8 +2,12 @@ This Document is supposed to serve as a short list of responsibilities to be cov
 
 Usually the developers in WMCore team share the load from operational responsibilities, but a portion of those are regular ones, like following meetings and providing support to other teams which use to cost a lot of time during which a parallel task requiring strong concentration is difficult to follow. The shift week is a week during which one developer is dedicated to cover most of the operational activities with a regular schedule and hence during that week his time is mostly filled  with meetings and debugging. A non exhaustive list is provided bellow.    
 
+### Shift Duration:
+WMCore shift lasts a week, it starts on Monday and goes through Sunday. The person on shift is supposed to communicate with stakeholders and perform any required debugging that comes up between Monday 8am and Friday 5pm (local shifter time). Non-critical issues that arise late Friday or over the weekend will be dealt with by the upcoming WMCore shifter, starting on Monday.
+Critical issues that happen during the weekend will be addressed in a best-effort mode.
+
 ### Shifter's Responsibilities:
-* **Meetings** - Besides our own weekly meeting, We do need to cover a set of regular meeting with other teams during which we try to provide useful technical information on the pieces of the WMCore system every team uses. For some of the meetings we do have the agreement with the people leading the meeting to have the WMCore section at the beginning, but it is useful to stay to the very end even tough not active, because many times we are asked questions which pop up on the go while discussions are ongoing. During those meeting we also tend to keep the other teams on track with our schedule of regular deployments and updates as well as with major changes or important bug fixes concerning them.      
+* **Meetings** - Besides our own weekly meeting, we do need to cover a set of regular meetings with other teams during which we try to provide useful technical information on the pieces of the WMCore system every team uses. For some of the meetings we do have the agreement with the people leading the meeting to have the WMCore section at the beginning, but it is useful to stay to the very end even tough not active, because many times we are asked questions which pop up on the go while discussions are ongoing. During those meeting we also tend to keep the other teams on track with our schedule of regular deployments and updates as well as with major changes or important bug fixes concerning them.      
 * **Producing internal reports** - The WMCore developer on shift is to be serving as a contact between the outer world and the rest of the team, so upon every meeting (we tend to keep that interval short while the info is still fresh), (s)he provides a list of topics discussed during the meeting just followed, together with the replies (s)he could or could not give or eventual outcomes if a solid decision has been taken. In some of the cases these result in action items on us, so we need to be sure each of us is on track. If an GH issue needs to be created for following such an action, most of the time we request the person who brought up the topic to create the GH issue according to the templates we have provided and we follow through there. 
 * **Support** - ideally, the person on call is expected to reply any inquiries within the same day (if during business hours). 
   * During those weeks many teams have questions asked through the various channels of communication we follow, concerning internals of the system to which only we can provide information, many of them concerning not only different APIs and system behavior but also policies discussed far back in time and well forgotten.  
@@ -11,13 +15,13 @@ Usually the developers in WMCore team share the load from operational responsibi
 * **System monitoring** -  We need to constantly monitor the health of the system - 24/7. We need to be sure about: 
   * we do provide an uninterrupted usage for everybody who depends on WMCore system
   * we do not have components down resulting in stuck load and overfilling the system in short amount of time
-  * we do provide the service bug free, and mostly taking care the way of working of the whole system to not result in data loss or corruption, e.g. because of continuous misbehavior of a component or an overlooked bugg - this is in general difficult task not only during shift weeks. 
+  * we do provide the service bug free, and mostly taking care the way of working of the whole system to not result in data loss or corruption, e.g. because of continuous misbehavior of a component or an overlooked bug - this is in general difficult task not only during shift weeks. 
 * **Debugging**:
 The debugging we normally do is usually triggered/a followup on one the following three categories:
   * on demand:
      * Most of the time these are requests from other teams such as P&R who are looking at the general system load and are reporting misbehavior, which is noticeable in the payload - workflows' behavior. 
   * on system failure
-     * Those are pretty visible cases when a component breaks badly (either completel or with a cyclic pattern) and causes accumulation of big amount of backlog in some piece of the system. **NOTE:** It is not always mandatory the congested part of the system to be directly linked with the broken component, sometimes the backlog may be accumulated few stages after the misbehaving piece.  
+     * Those are pretty visible cases when a component breaks badly (either completely or with a cyclic pattern) and causes accumulation of big amount of backlog in some layer of the system. **NOTE:** It is not always mandatory the congested part of the system to be directly linked with the broken component, sometimes the backlog may be accumulated few stages after the misbehaving piece.  
   * on bug discovery - not always leading to an immediate system failure
 **NOTE:** The established practice is to create a follow up GH issue right after one of the above three cases is met, and this issue to be communicated with the rest of the team. Usually the person on shift who starts the debugging takes the issue, but this is not mandatory. Many times someone else may have more knowledge about the problem at hand or an emmergency debugging may need to span beyond a single shift period and another person may need to take over. This is to be communicated internally.    
 
@@ -58,7 +62,8 @@ Possible responsibilities agreed upon in the past, but ones which could not fit 
    * `WM Team`: the [wm_team](https://mattermost.web.cern.ch/cms-o-and-c/channels/wm-team) channel is private and dedicated only to the core WM developers. Please also use this channel for sharing meeting summaries with the rest of the team. The WM team is expected to follow it in a daily basis as well.
    * Everything else that may concern us in the O&C group (e.g. SI..) - people are used to tag us explicitly if we are needed somewhere
 
-* **Email groups:** (in case meetings are cancelled, changed, etc and e.g.: the announcement was not sent via slack)
+* **Email groups:**
+   * "cms-oc-dmwm (CMS DMWM team)" <cms-oc-dmwm <AT> cern.ch>
    * "cms-tier0-operations (CMS tier0 operations)" <cms-tier0-operations <AT> cern.ch>
    * "cms-comp-ops-workflow-team (cms-comp-ops-workflow-team)" <cms-comp-ops-workflow-team <AT> cern.ch>
 
