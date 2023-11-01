@@ -2,9 +2,11 @@
 The MongoDB as a Service, deployed on cmsweb k8s cluster, will have the following procedure to backup databases.
 
 ##### backup procedure
-The backup procedure is automatic and will be don witin cmsmongo image [1] and [2]
+The backup procedure is automatic and will be done within cmsmongo image [1] and [2]
 - we will run cronjob within cmsmongo docker image to backup specific databases
-  - backup MongoDB databases: msPileupDBPreProd, msOutputDBPreProd and msUnmergedDBPreProd
+  - backup MongoDB databases:
+    - preprod databases: msPileupDBPreProd, msOutputDBPreProd and msUnmergedDBPreProd
+    - production databases: msPileupDBProd, msOutputDBProd and msUnmergedDBProd
   - frequencies: 4 hour (production) and 12 hours for preproduction
   - retention policy: 10 days
   - EOS location: /eos/project-c/cmsweb-http/mongodb/backups/<preprod,prod>
@@ -25,7 +27,7 @@ The restore procedure will be manual and will be done by CMSWEB operators. It wi
     - start mongodb process
     
 ### Tools
-We provide all tools to perform MongoDB backups, and they are accessible from cmsmongo image [0]:
+We provide all tools to perform MongoDB backups, and they are accessible from cmsmongo image [1]:
   - mongo_manage.sh script to perform backup and restoration of MongoDB database to CERN EOS storage partition
 ```
 0 2 * * * export AGE_KEY="/data/tools/age-key.txt" && /data/tools/mongo_manage.sh backup mongo.ini
