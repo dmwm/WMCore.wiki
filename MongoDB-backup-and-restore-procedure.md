@@ -17,8 +17,8 @@ The restore procedure will be manual and will be done by CMSWEB operators. It wi
   - if MongoDB pods are not accessible
     - remove MongoDB deployment
     - mount MongoDB PVC to some node (cinder volume)
-    - remove existing MongoDB database files
-    - restore MongoDB database files from backup
+    - remove existing MongoDB database file(s) on PVC storage
+    - restore MongoDB database file(s) from backup
     - redeploy again MongoDB
   - if MongoDB pods are accessible
     - login to the pod
