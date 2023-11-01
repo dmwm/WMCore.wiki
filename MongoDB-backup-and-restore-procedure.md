@@ -38,6 +38,8 @@ We provide all tools to perform MongoDB backups, and they are accessible from cm
     - alert.sh script wrapper to use amtool and send it over to CMS Monitoring
   - email tool to send emails
 
+In addition, CMSWEB group till take care to monitor liveness of MongoDB pods/nodes via PodManager [3] and expiration of keytab file via cert-checker [4] tools.
+
 ### References:
 1. https://registry.cern.ch/harbor/projects/1771/repositories/cmsmongo/artifacts-tab
 2. https://github.com/dmwm/CMSKubernetes/tree/master/docker/mongodb
