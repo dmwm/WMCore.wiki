@@ -18,5 +18,31 @@ There are two that we use in this wiki:
 - performance.cmssw.Timing.TotalJobTime: This is also wallclock time coming from the performance metrics in FWCore. This is set [HERE](https://github.com/cms-sw/cmssw/blob/895df58e36cff1d7dc27b1bf37aee7f604adc704/FWCore/Services/plugins/Timing.cc#L555). The starting and stopping times are defined around [HERE](https://github.com/cms-sw/cmssw/blob/895df58e36cff1d7dc27b1bf37aee7f604adc704/FWCore/Services/plugins/Timing.cc#L483-L495)
 
 ## Payload timing evaluation on different workflow types
+Using the reports from JobArchiver from different workflows, the metrics from above were collected and roughly studied to check for runtime efficiency.
+
+The following efficiency values are defined for this test:
+
+### Efficiency of SumOfAllSteps vs Wrapper (WC time)
+If a workflow is composed of the following steps:
+
+- cmsRun1
+- stageOut1
+- logArch1
+
+Then, we add up the wallclock times of all these steps and compare it to the overall wallclock time from the wrapper (WMTiming.WMTotalWallClockTime). 
+
+Eff_sumAllSteps_vs_wrapper = (wcTime[cmsRun1] + wcTime[stageOut1] + wcTime[logArch1]) / WMTiming.WMTotalWallClockTime * 100%
+
+### Total Efficiency of cmsRuns totalJobTime vs Wrapper WC Time
+
+This value compares the sum of all cmsRun steps TotalJobTime (performance.cmssw.Timing.TotalJobTime) compared to the overall wallclock time from the wrapper. It is useful to see how much we spend in actual data processing vs other things (stageout, log archiving, etc). 
+
+Eff_AllcmsRuns_vs_wrapper = (TotalJobTime[cmsRun1] + TotalJobTime[cmsRun2] + ... ) / WMTiming.WMTotalWallClockTime * 100%
+
+So, in the example above, with only a single cmsRun1 executable, we simply have:
+ 
+Eff_AllcmsRuns_vs_wrapper = TotalJobTime[cmsRun1] / WMTiming.WMTotalWallClockTime * 100%
+
+
 
 ### ReReco
