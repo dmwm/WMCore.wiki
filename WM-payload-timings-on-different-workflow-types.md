@@ -147,4 +147,16 @@ This efficiency compares the wallclock time as measured by CMSSW, compared to th
 
 ![cmsRun TotalJobTime vs SubProcess time](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/rereco_eff_cmsRun_TotalJobTime_vs_Subprocess.png)
 
-Links to ElasticSearch for some of these outlier jobs are provided HERE for further and deeper study.
+A link to ElasticSearch for one of these jobs  outlier jobs is provided [HERE](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-12?id=vocms0255.cern.ch%2324559.54%231699793120%231699794031) for further and deeper study.
+
+```
+
+GlobalJobId | vocms0255.cern.ch#24559.54#1699793120
+Report file: ../llavezzo_Run2023C_NoBPTX_22Sep2023_v4_231110_181323_1042/JobCluster_3463/Job_3463914.tar.bz2
+WMTimes collected: {'WM_wrapper': 781.0, 'cmsRun1': 772.5653328895569, 'cmsRun1--WMCMSSWSubprocess': 723.4739849567413, 'cmsRun1--TotalJobTime': 719.422, 'stageOut1': 4.440704584121704, 'logArch1': 0.7819702625274658}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 99.58873338491755 %
+- cmsRun metrics
+[cmsRun1] Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess = 99.43992665375748
+Total Efficiency of cmsRuns totalJobTime vs Wrapper WC Time= 92.11549295774648 %
+Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time = 92.63431305464037 %
+```
