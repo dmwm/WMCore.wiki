@@ -140,3 +140,10 @@ Efficiency of SumOfAllSteps vs Wrapper (WC time) = 98.86376378328904 %
 - cmsRun metrics
 [cmsRun1] Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess = 98.72405470225459
 ``` 
+
+#### Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess
+
+This efficiency compares the wallclock time as measured by CMSSW, compared to the wallclock time of the subprocess call our python runtime code. The plots below show most of them are close to 100% in terms of efficiency, with about 3 values in the 92-98% range.
+
+![cmsRun TotalJobTime vs SubProcess time](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/rereco_eff_cmsRun_TotalJobTime_vs_Subprocess.png)
+
