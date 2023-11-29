@@ -159,3 +159,11 @@ Efficiency of SumOfAllSteps vs Wrapper (WC time) = 99.58873338491755 %
 Total Efficiency of cmsRuns totalJobTime vs Wrapper WC Time= 92.11549295774648 %
 Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time = 92.63431305464037 %
 ```
+
+#### Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time
+
+Here, we compare the total time spent by the total wallclock time from the subprocess calls that execute all the cmsRun steps (only one in this case, for taskChain), compared to the total time spent by the submit wrapper. This is useful to see what fraction of time is spent for the physics processing step itself compared to the rest of the steps in the wrapper (logArch, stageOut, etc).
+
+From the plots below, you can see most of the time (93% of the time), the fraction of time spent in the subprocess call executing the cmsRun steps is greater than 80%. The other 7% of the time, this fraction ranges from 35 to 76%.
+
+![Efficiency of all CmsRuns vs Wrapper](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/rereco_eff_allCmsRunsSubprocess_vs_Wrapper.png) 
