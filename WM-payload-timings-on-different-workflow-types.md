@@ -15,7 +15,7 @@ Each workflow step (e.g.: cmsRun1, StageOut1, etc) in the JobArchives report has
 ### cmsRun times
 There are two that we use in this wiki:
 - WMCMSSWSubprocess.wallClockTime: This is the wallclock time of the subprocess call in the [cmssw executor](https://github.com/dmwm/WMCore/blob/a3a2b0c6b90ee374d220c2af91242a4b65048e8d/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L321). The starting and stopping times are define [HERE](https://github.com/dmwm/WMCore/blob/a3a2b0c6b90ee374d220c2af91242a4b65048e8d/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L276-L292)
-- performance.cmssw.Timing.TotalJobTime: This is also wallclock time coming from the performance metrics in FWCore. This is set [HERE](https://github.com/cms-sw/cmssw/blob/895df58e36cff1d7dc27b1bf37aee7f604adc704/FWCore/Services/plugins/Timing.cc#L555). The starting and stopping times are defined around [HERE](https://github.com/cms-sw/cmssw/blob/895df58e36cff1d7dc27b1bf37aee7f604adc704/FWCore/Services/plugins/Timing.cc#L483-L495)
+- performance.cmssw.Timing.TotalJobTime: This is the wall clock time from the beginning of [main()](https://github.com/cms-sw/cmssw/blob/df4abb9f42214557f727db8ff152cedb369eedfa/FWCore/Framework/bin/cmsRun.cpp#L88C1-L89) to end of [endJob transition](https://github.com/cms-sw/cmssw/blob/895df58e36cff1d7dc27b1bf37aee7f604adc704/FWCore/Services/plugins/Timing.cc#L481-L483). It misses the wall clock time spent before main(), and in the shutdown of the framework (i.e. from end of endJob to the end of the process. E.g.: when [adding these metrics](https://github.com/cms-sw/cmssw/blob/895df58e36cff1d7dc27b1bf37aee7f604adc704/FWCore/Services/plugins/Timing.cc#L498-L574) to the report)
 
 ## Payload timing evaluation on different workflow types
 Using the reports from JobArchiver from different workflows, the metrics from above were collected and roughly studied to check for runtime efficiency.
@@ -150,7 +150,6 @@ This efficiency compares the wallclock time as measured by CMSSW, compared to th
 A link to ElasticSearch for one of these jobs  outlier jobs is provided [HERE](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-12?id=vocms0255.cern.ch%2324559.54%231699793120%231699794031) for further and deeper study.
 
 ```
-
 GlobalJobId | vocms0255.cern.ch#24559.54#1699793120
 Report file: ../llavezzo_Run2023C_NoBPTX_22Sep2023_v4_231110_181323_1042/JobCluster_3463/Job_3463914.tar.bz2
 WMTimes collected: {'WM_wrapper': 781.0, 'cmsRun1': 772.5653328895569, 'cmsRun1--WMCMSSWSubprocess': 723.4739849567413, 'cmsRun1--TotalJobTime': 719.422, 'stageOut1': 4.440704584121704, 'logArch1': 0.7819702625274658}
