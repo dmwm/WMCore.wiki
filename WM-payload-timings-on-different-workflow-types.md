@@ -147,3 +147,4 @@ This efficiency compares the wallclock time as measured by CMSSW, compared to th
 
 ![cmsRun TotalJobTime vs SubProcess time](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/rereco_eff_cmsRun_TotalJobTime_vs_Subprocess.png)
 
+Links to ElasticSearch for some of these outlier jobs are provided HERE for further and deeper study.
