@@ -59,6 +59,37 @@ This value compares (for a single cmsRun step) the totalJobTime vs the subproces
 
 ```
 Eff_cmsRun_vs_wrapper = TotalJobTime[cmsRun1] / WMCMSSWSubprocess[cmsRun1]
+```
 
+### Collecting the metrics for different Workflow types
 
-### ReReco
+In order to collect the different timing parameters from the reports, the following [script](https://github.com/khurtado/wmcore-scripts/blob/main/metricsCollector.py) was written and the std output was saved as a log file.
+
+#### ReReco
+The following workflows were used:
+
+- https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_Run2022F_MinimumBias_JMENano12p5_231113_205421_1560
+- https://cmsweb.cern.ch/reqmgr2/fetch?rid=llavezzo_Run2023D_ParkingDoubleMuonLowMass4_22Sep2023_v2_231110_184109_4096
+- https://cmsweb.cern.ch/reqmgr2/fetch?rid=llavezzo_Run2023C_NoBPTX_22Sep2023_v4_231110_181323_1042
+- https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_Run2017E_SinglePhoton_UL2017_MiniAODv2_BParking_231108_233223_2058
+
+#### TaskChain
+
+For TaskChain workflows, the following list was used:
+
+- MC: 
+  - GS, DIGI Premix, RECO, MINIAOD, NANOAOD
+    - https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_task_GEN-Run3Summer22wmLHEGS-00649__v1_T_231124_061031_2943. - 
+    - https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_task_GEN-Run3Summer22EEwmLHEGS-00530__v1_T_231124_055947_3401
+    - https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_task_B2G-RunIISummer20UL18wmLHEGEN-02655__v1_T_231116_091118_6040   - 
+    - https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_task_TOP-RunIISummer15wmLHEGS-00641__v1_T_231113_190859_2952
+  - MINIAOD, NANOAOD
+    - https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_task_HIG-Run3Summer22EEMiniAODv4-00018__v1_T_231116_235905_8905
+  - NANOAOD:
+  - https://cmsweb.cern.ch/reqmgr2/fetch?rid=wjang_task_BTV-Run3Summer22EENanoAODv12-00066__v1_T_231123_063631_3603
+  - https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_task_BTV-Run3Summer23BPixNanoAODv12-00061__v1_T_231123_092447_8304
+- DATA:
+    - https://cmsweb.cern.ch/reqmgr2/fetch?rid=llavezzo_Run2018D_EGamma_UL2018_MiniAODv2_BParking_231110_181620_6338
+    - https://cmsweb.cern.ch/reqmgr2/fetch?rid=wangz_ACDC0_Run2017C_DoubleEG_UL2017_MiniAODv2_BParking_231127_123135_330
+    - https://cmsweb.cern.ch/reqmgr2/fetch?rid=wangz_ACDC0_Run2017F_SingleElectron_UL2017_MiniAODv2_BParking_231127_123910_2083
+    - https://cmsweb.cern.ch/reqmgr2/fetch?rid=wangz_ACDC0_Run2022C_ZeroBias_JMENano12p5_231127_123302_9303
