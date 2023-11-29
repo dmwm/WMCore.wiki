@@ -93,3 +93,21 @@ For TaskChain workflows, the following list was used:
     - https://cmsweb.cern.ch/reqmgr2/fetch?rid=wangz_ACDC0_Run2017C_DoubleEG_UL2017_MiniAODv2_BParking_231127_123135_330
     - https://cmsweb.cern.ch/reqmgr2/fetch?rid=wangz_ACDC0_Run2017F_SingleElectron_UL2017_MiniAODv2_BParking_231127_123910_2083
     - https://cmsweb.cern.ch/reqmgr2/fetch?rid=wangz_ACDC0_Run2022C_ZeroBias_JMENano12p5_231127_123302_9303
+
+## Results
+
+The logfiles from the workflows above, as well as the script used to get these can be found in:
+
+https://github.com/khurtado/wmcore-scripts/tree/main/logs_metricsCollector
+
+## Conclusions
+
+### ReReco
+From the [logfiles](https://github.com/khurtado/wmcore-scripts/tree/main/logs_metricsCollector/rereco), we can see:
+
+#### Efficiency of SumOfAllSteps vs Wrapper (WC time)
+
+We compare the wallclock time of all steps combined vs the bash submit wrapper wall clock time in this case. The plots below show most of the efficiency values are above 95%. In fact, efficiency is above 99% for about 73% of the cases, and around 88% of them are above 95%. The scatter plots show, however, some cases falling in the 25% efficiency range, some in the ~50% and some in the ~75% range. These will be studied further.
+
+![eff_allsteps_vs_wrapper](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/rereco_eff_allsteps_vs_wrapper.png)
+
