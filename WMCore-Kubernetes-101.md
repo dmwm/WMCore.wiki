@@ -150,7 +150,13 @@ e.g.
 kubectl get secret rucio-secrets -n dmwm -o go-template='{{range $k,$v := .data}}{{printf "%s: " $k}}{{if not $v}}{{$v}}{{else}}{{$v | base64decode}}{{end}}{{"\n"}}{{end}}'
 ```
 
+# Deploying rucio-secrets
+If you deploy WM services and they get stuck in `ContainerCreating` state, due to the inability to mount the rucio-secrets volume, you need to  actually create a new secrets from the proper services_config repository (prod / preprod / test). The way to create and deploy it in your cluster is:
+```
+kubectl create secret generic rucio-secrets --from-file=rucio/rucio.cfg -n dmwm
+```
 
+ 
 # Listing all the service names
 You can retrieve the service names available under a given namespace with the following command:
 ```
