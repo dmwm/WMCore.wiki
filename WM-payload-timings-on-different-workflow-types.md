@@ -107,7 +107,36 @@ From the [logfiles](https://github.com/khurtado/wmcore-scripts/tree/main/logs_me
 
 #### Efficiency of SumOfAllSteps vs Wrapper (WC time)
 
-We compare the wallclock time of all steps combined vs the bash submit wrapper wall clock time in this case. The plots below show most of the efficiency values are above 95%. In fact, efficiency is above 99% for about 73% of the cases, and around 88% of them are above 95%. The scatter plots show, however, some cases falling in the 25% efficiency range, some in the ~50% and some in the ~75% range. These will be studied further.
+We compare the wallclock time of all steps combined vs the bash submit wrapper wall clock time in this case. The plots below show most of the efficiency values are above 95%. In fact, efficiency is above 99% for about 73% of the cases, and around 88% of them are above 95%.
+
+The scatter plots show, some cases falling in the 25-40% efficiency range, some ~40-80%, etc. These will be described further.
+
 
 ![eff_allsteps_vs_wrapper](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/rereco_eff_allsteps_vs_wrapper.png)
 
+
+- The jobs falling in the 25-40% are cleanup jobs  These are very short jobs, so the 1-2 seconds extra time from the submit wrapper outside the job step itself (for bootstrapping, setting up the environment, unpacking the job, etc) represent a big fraction of the overall wallclock time. Jobs falling in the 40-95% are mostly logCollect jobs and above that. 
+
+```
+Report file: ../llavezzo_Run2023C_NoBPTX_22Sep2023_v4_231110_181323_1042/JobCluster_3854/Job_3854980.tar.bz2
+WMTimes collected: {'WM_wrapper': 2.0, 'cleanupUnmergedNANOEDMAODoutput': 0.6507425308227539}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 32.537126541137695 %
+
+Report file: ../llavezzo_Run2023D_ParkingDoubleMuonLowMass4_22Sep2023_v2_231110_184109_4096/JobCluster_3929/Job_3929664.tar.bz2
+WMTimes collected: {'WM_wrapper': 9.0, 'logCollect1': 7.047372102737427}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 78.3041344748603 %
+
+Report file: ../pdmvserv_Run2022F_MinimumBias_JMENano12p5_231113_205421_1560/JobCluster_3771/Job_3771230.tar.bz2
+WMTimes collected: {'WM_wrapper': 184.0, 'cmsRun1': 180.6218225955963, 'cmsRun1--WMCMSSWSubprocess': 157.50669932365417, 'cmsRun1--TotalJobTime': 155.497, 'stageOut1': 0.6426844596862793, 'logArch1': 0.6448183059692383}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 98.86376378328904 %
+```
+
+As for cmsRun jobs, which take longer, they were found to be between the 98.5-99.9% efficiency, which most of them being > 99.5 % range.
+
+```
+Report file: ../pdmvserv_Run2022F_MinimumBias_JMENano12p5_231113_205421_1560/JobCluster_3771/Job_3771230.tar.bz2
+WMTimes collected: {'WM_wrapper': 184.0, 'cmsRun1': 180.6218225955963, 'cmsRun1--WMCMSSWSubprocess': 157.50669932365417, 'cmsRun1--TotalJobTime': 155.497, 'stageOut1': 0.6426844596862793, 'logArch1': 0.6448183059692383}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 98.86376378328904 %
+- cmsRun metrics
+[cmsRun1] Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess = 98.72405470225459
+``` 
