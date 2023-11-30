@@ -84,6 +84,8 @@ The MSPileup data layer defines the following MSPileup data-structure:
   "deactivatedOn": integer,
   "pileupSize": integer,
   "ruleIds": list of strings,
+  "customName": string,
+  "transition": list of dicts
   "active": boolean
 }
 ```
@@ -98,6 +100,8 @@ the **optional** parameters definition is:
 * `containerFraction`: a real number that corresponds to the fraction - over the number of blocks - to be replicated to a given RSE. To be used whenever the micro-service is mature enough and automatic data placement decisions can be performed. `Default: 1.0`.
 * `replicationGrouping`: a string matching the grouping granularity field provided by Rucio. Allowed values would be DATASET (data placement by block) or ALL (whole container is placed under the same RSE). `Default: ALL`.
 * `fullReplicas`: an integer saying how many replicas of the pileup dataset are supposed to be created. It will eventually supersede "expectedRSEs". To be used whenever the micro-service is mature enough and automatic data placement decisions can be performed. `Default: 1`.
+* `customName` name of custom DID
+* `transition` list of transition records like `[{'updateTime': 123, 'containerFraction': 0.5, 'customDID': 'blah', 'DN': 'blah2'}, ...]`
 
 and the **service-based** parameters definition is (parameters set by the service itself, regardless if provided by the user or not):
 * `insertTime`: integer with the timestamp (seconds since epoch in GMT) of when this pileup object was first defined in the microservice.
@@ -201,6 +205,8 @@ Each document is flatten according to simple rule, for all attributes which has 
   "activatedOn": integer,
   "deactivatedOn": integer,
   "pileupSize": integer,
+  "customName": string,
+  "transition": list of dicts,
   "ruleIds": list of strings,
   "active": boolean
 }
