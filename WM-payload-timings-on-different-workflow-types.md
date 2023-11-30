@@ -14,7 +14,7 @@ Each workflow step (e.g.: cmsRun1, StageOut1, etc) in the JobArchives report has
 
 ### cmsRun times
 There are two that we use in this wiki:
-- WMCMSSWSubprocess.wallClockTime: This is the wallclock time of the subprocess call in the [cmssw executor](https://github.com/dmwm/WMCore/blob/a3a2b0c6b90ee374d220c2af91242a4b65048e8d/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L321). The starting and stopping times are define [HERE](https://github.com/dmwm/WMCore/blob/a3a2b0c6b90ee374d220c2af91242a4b65048e8d/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L276-L292)
+- WMCMSSWSubprocess.wallClockTime: This is the wallclock time of the subprocess call in the [cmssw executor](https://github.com/dmwm/WMCore/blob/a3a2b0c6b90ee374d220c2af91242a4b65048e8d/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L321). The starting and stopping times are define [HERE](https://github.com/dmwm/WMCore/blob/a3a2b0c6b90ee374d220c2af91242a4b65048e8d/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L276-L292). The difference between WMCMSSWSubprocess.wallClockTime and a cmsRun step wallclock time as a whole is mainly the fact that the latter also counts the other things running in the [https://github.com/dmwm/WMCore/blob/a3a2b0c6b90ee374d220c2af91242a4b65048e8d/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py](CMSSW executor) in overall, like running the pre-scripts to do pset tweaking, configuring the scram environment, adding values to the job report after executing cmsRun, etc.
 - performance.cmssw.Timing.TotalJobTime: This is the wall clock time from the beginning of [main()](https://github.com/cms-sw/cmssw/blob/df4abb9f42214557f727db8ff152cedb369eedfa/FWCore/Framework/bin/cmsRun.cpp#L88C1-L89) to end of [endJob transition](https://github.com/cms-sw/cmssw/blob/895df58e36cff1d7dc27b1bf37aee7f604adc704/FWCore/Services/plugins/Timing.cc#L481-L483). It misses the wall clock time spent before main(), and in the shutdown of the framework (i.e. from end of endJob to the end of the process. E.g.: when [adding these metrics](https://github.com/cms-sw/cmssw/blob/895df58e36cff1d7dc27b1bf37aee7f604adc704/FWCore/Services/plugins/Timing.cc#L498-L574) to the report)
 
 ## Payload timing evaluation on different workflow types
@@ -162,7 +162,7 @@ Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time = 92.63431305
 
 #### Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time
 
-Here, we compare the total time spent by the total wallclock time from the subprocess calls that execute all the cmsRun steps (only one in this case, for taskChain), compared to the total time spent by the submit wrapper. This is useful to see what fraction of time is spent for the physics processing step itself compared to the rest of the steps in the wrapper (logArch, stageOut, etc).
+This section only counts jobs where we had cmsRun steps. Here, we compare the total time spent by the total wallclock time from the subprocess calls that execute all the cmsRun steps (only one in this case, for taskChain), compared to the total time spent by the submit wrapper. This is useful to see what fraction of time is spent for the physics processing step itself compared to the rest of the steps in the wrapper (logArch, stageOut, etc).
 
 From the plots below, you can see most of the time (93% of the time), the fraction of time spent in the subprocess call executing the cmsRun steps is greater than 80%. The other 7% of the time, this fraction ranges from 35 to 76%.
 
