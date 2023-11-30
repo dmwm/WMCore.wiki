@@ -35,23 +35,19 @@ Then, we add up the wallclock times of all these steps and compare it to the ove
 Eff_sumAllSteps_vs_wrapper = (wcTime[cmsRun1] + wcTime[stageOut1] + wcTime[logArch1]) / WMTiming.WMTotalWallClockTime * 100%
 ```
 
-### Total Efficiency of cmsRuns totalJobTime vs Wrapper WC Time
+### Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time
 
-This value compares the sum of all cmsRun steps TotalJobTime (performance.cmssw.Timing.TotalJobTime) compared to the overall wallclock time from the wrapper. It is useful to see how much we spend in actual data processing vs other things (stageout, log archiving, etc). 
+This value compares the sum of all the wallclock times of subprocess calls executing cmsRun steps compared to the overall wallclock time from the wrapper. It is useful to see how much we spend in actual data processing vs other things (stageout, log archiving, etc). 
 
 ```
-Eff_AllcmsRuns_vs_wrapper = (TotalJobTime[cmsRun1] + TotalJobTime[cmsRun2] + ... ) / WMTiming.WMTotalWallClockTime * 100%
+Eff_AllcmsRunsSubProcess_vs_wrapper = (WMCMSSWSubprocess.wallClockTime[cmsRun1] + WMCMSSWSubprocess.wallClockTime[cmsRun2] + ... ) / WMTiming.WMTotalWallClockTime * 100%
 ```
 
 So, in the example above, with only a single cmsRun1 executable, we simply have:
 
 ``` 
-Eff_AllcmsRuns_vs_wrapper = TotalJobTime[cmsRun1] / WMTiming.WMTotalWallClockTime * 100%
+Eff_AllcmsRunsSubprocess_vs_wrapper = WMCMSSWSubprocess.wallClockTime[cmsRun1] / WMTiming.WMTotalWallClockTime * 100%
 ```
-
-### Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time
-
-This value is very similar to the above one, but it uses the subprocess wallclock time of each cmsRun step, rather than the TotalJobTime that comes from the performance report.
 
 ###  Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess
 
