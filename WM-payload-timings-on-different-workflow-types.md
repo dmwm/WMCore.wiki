@@ -265,3 +265,30 @@ Some ES links are provided here, to facilitate further study on these cases.
 - [Example 2](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-19?id=vocms0255.cern.ch%2331738.10%231700356231%231700404199) : 52% eff
  
 ##### Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time
+Here, 80% of the jobs have an efficiency of 86% or above. The remaining 20% have values that go from 1% to ~80%.
+
+![taskchain_allcmsrunsSubprocess_vs_wrapper](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskChain_eff_allCmsRunsSubprocess_vs_Wrapper.png)
+
+While looking into these jobs, you can notice very large values in the stageOut and logArch steps, compared to the cmsRun step itself.
+
+```
+Report file: ../pdmvserv_task_HIG-Run3Summer22EEMiniAODv4-00018__v1_T_231116_235905_8905/JobCluster_5478/Job_5478811.tar.bz2
+WMTimes collected: {'WM_wrapper': 6081.0, 'cmsRun1': 119.41565418243408, 'cmsRun1--WMCMSSWSubprocess': 82.74543523788452, 'cmsRun1--TotalJobTime': 79.3743, 'stageOut1': 3676.5141162872314, 'logArch1': 2283.1974952220917}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 99.96920351408909 %
+- cmsRun metrics
+[cmsRun1] Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess = 95.9258958174637
+Total Efficiency of cmsRuns totalJobTime vs Wrapper WC Time= 1.3052836704489394 %
+Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time = 1.3607208557455108 %
+```
+Some others though, were short jobs in nature and there was a difference between the cmsRun step wallclock time vs the subprocess call wallclock time. Eg.:
+
+```
+Report file: ../pdmvserv_task_HIG-Run3Summer22EEMiniAODv4-00018__v1_T_231116_235905_8905/JobCluster_5812/Job_5812749.tar.bz2
+WMTimes collected: {'WM_wrapper': 74.0, 'cmsRun1': 71.45959043502808, 'cmsRun1--WMCMSSWSubprocess': 45.46871757507324, 'cmsRun1--TotalJobTime': 42.8639, 'stageOut1': 0.537647008895874, 'logArch1': 0.687631368637085}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 98.22279569265004 %
+- cmsRun metrics
+[cmsRun1] Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess = 94.2711875021053
+Total Efficiency of cmsRuns totalJobTime vs Wrapper WC Time= 57.92418918918919 %
+Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time = 61.444212939288164 %
+WM_subprocess_eff[cmsRun1] = 94.2711875021053 %
+```
