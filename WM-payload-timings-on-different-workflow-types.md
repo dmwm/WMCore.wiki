@@ -57,7 +57,7 @@ This value compares (for a single cmsRun step) the totalJobTime vs the subproces
 Eff_cmsRun_vs_wrapper = TotalJobTime[cmsRun1] / WMCMSSWSubprocess[cmsRun1]
 ```
 
-### Efficiency of cmsRun step wallclock time vs subprocess wallclock time
+### Efficiency of cmsRun subprocess wallclock time vs CmsRun step wallclock time
 
 This value will tell us how efficient the subprocess call is, compared to the whole cmsRun executor step, which includes tweaking of the psets, managing job reports, calling condor chirp to inject classads via condor, etc.
 
