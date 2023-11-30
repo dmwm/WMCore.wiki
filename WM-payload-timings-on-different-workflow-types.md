@@ -219,3 +219,24 @@ As it can be seen, the overall time for the job in the cases where the efficienc
 This section will take a look at all the MonteCarlo workflows gathered for this study, which includes all physics type jobs, hence some of them won't require any input data (e.g.: GS) and some others will. 
 
 
+##### Efficiency of SumOfAllSteps vs Wrapper (WC time)
+
+The plot below shows the efficiency values for this sample for all jobs (cmsRun or not). About 92% of the sample had an efficiency of 95% or above. The other 8% of the jobs show efficiency that go as low as 1% to 90+%.  
+
+![taskchain_allsteps_vs_wrapper](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskChain_MC_allsteps_vs_wrapper.png)
+
+While looking into this 8% job sample, it was noted that almost all of them were cleanup jobs that have a short nature, hence the low efficiency. Jobs in the ~50+ % range were logCollect jobs. E.g.:
+
+```
+Report file: ../pdmvserv_task_TOP-RunIISummer15wmLHEGS-00641__v1_T_231113_190859_2952/JobCluster_5812/Job_5812680.tar.bz2
+WMTimes collected: {'WM_wrapper': 8.0, 'cleanupUnmergedPREMIXRAWoutput': 1.1074304580688477}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 13.842880725860596 %
+
+Report file: ../pdmvserv_task_HIG-Run3Summer22EEMiniAODv4-00018__v1_T_231116_235905_8905/JobCluster_5793/Job_5793153.tar.bz2
+WMTimes collected: {'WM_wrapper': 11.0, 'logCollect1': 8.134520769119263}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 73.9501888101751 %
+```
+
+##### Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess
+
+This
