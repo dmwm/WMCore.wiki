@@ -212,3 +212,10 @@ WMTimes collected: {'WM_wrapper': 4366.0, 'cmsRun1': 2403.6794939041138, 'cmsRun
 ```
 
 As it can be seen, the overall time for the job in the cases where the efficiency was low was very short compared to the higher efficiency ones, which explains why the efficiency was low. An ES link to one of this jobs is given [HERE](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-12?id=vocms0255.cern.ch%2324713.148%231699808122%231699810635), for reference.
+
+### TaskChain
+
+#### MonteCarlo
+This section will take a look at all the MonteCarlo workflows gathered for this study, which includes all physics type jobs, hence some of them won't require any input data (e.g.: GS) and some others will. 
+
+
