@@ -243,3 +243,24 @@ Here, we can see about 60% of the jobs had an efficiency of 95% or above, whith 
 
 ![eff_cmsrunTotalJobTime_vs_subprocess](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskChain_eff_cmsRun_TotalJobTime_vs_Subprocess.png)
 
+These low values come from the [same workflow](https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_task_TOP-RunIISummer15wmLHEGS-00641__v1_T_231113_190859_2952), Here is the output of some of these jobs:
+
+```
+Report file: ../pdmvserv_task_TOP-RunIISummer15wmLHEGS-00641__v1_T_231113_190859_2952/JobCluster_4523/Job_4523845.tar.bz2
+WMTimes collected: {'WM_wrapper': 1925.0, 'cmsRun1': 1819.545009613037, 'cmsRun1--WMCMSSWSubprocess': 1490.7139554023743, 'cmsRun1--TotalJobTime': 377.886, 'stageOut1': 10.030207395553589, 'logArch1': 0.9243175983428955}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 95.0908849146459 %
+- cmsRun metrics
+[cmsRun1] Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess = 25.34933000597025
+
+Report file: ../pdmvserv_task_TOP-RunIISummer15wmLHEGS-00641__v1_T_231113_190859_2952/JobCluster_4119/Job_4119394.tar.bz2
+WMTimes collected: {'WM_wrapper': 1017.0, 'cmsRun1': 1012.4885587692261, 'cmsRun1--WMCMSSWSubprocess': 945.8419485092163, 'cmsRun1--TotalJobTime': 495.712, 'stageOut1': 0.9330346584320068, 'logArch1': 1.075000286102295}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 99.75384402298528 %
+- cmsRun metrics
+[cmsRun1] Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess = 52.409601919360185
+```
+
+Some ES links are provided here, to facilitate further study on these cases.
+
+- [Example 1](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-18?id=vocms0255.cern.ch%2330950.64%231700303469%231700305640): 25% eff
+- [Example 2](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-19?id=vocms0255.cern.ch%2331738.10%231700356231%231700404199) : 52% eff
+ 
