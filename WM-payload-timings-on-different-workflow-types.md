@@ -184,4 +184,31 @@ Report file: ../pdmvserv_Run2017E_SinglePhoton_UL2017_MiniAODv2_BParking_231108_
 WMTimes collected: {'WM_wrapper': 25251.0, 'cmsRun1': 14536.169100284576, 'cmsRun1--WMCMSSWSubprocess': 14459.253759860992, 'cmsRun1--TotalJobTime': 14455.9, 'stageOut1': 10634.352474451065, 'logArch1': 78.751708984375}
 ```
 
-#### 
+#### Efficiency of cmsRun subprocess wallclock time vs CmsRun step wallclock time
+
+This value is useful to see the fraction of time spent in the subprocess call executing cmsRun, compared to the cmsRun step wallclock time overall. 
+
+The plot below shows the timing difference between both (subprocess and step wallclock time), which goes from 0 to 3 minutes, being less than one minute more frequent case.
+
+![rereco_subprocess_vs_step](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/rereco_diff_cmsrunSubprocess_vs_Step.png)
+
+Looking at the efficiency plots, it can be seen that most of the time, this value goes above 90%. The few cases when this efficiency is low, is related to the fact the whole cmsRun step was short in comparison to other jobs in the same group. 
+
+![rereco_eff_cmsrunSubprocess_vs_step](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/rereco_eff_cmsrunSubprocess_vs_Step.png)
+
+Here are some examples of these job instances when this efficiency value was low vs high:
+
+```
+## Low efficiency examples:
+Report file: ../llavezzo_Run2023C_NoBPTX_22Sep2023_v4_231110_181323_1042/JobCluster_3491/Job_3491141.tar.bz2
+WMTimes collected: {'WM_wrapper': 151.0, 'cmsRun1': 146.13596558570862, 'cmsRun1--WMCMSSWSubprocess': 97.0088803768158, 'cmsRun1--TotalJobTime': 93.744, 'stageOut1': 0.6682217121124268, 'logArch1': 0.8234491348266602}
+
+Report file: ../llavezzo_Run2023C_NoBPTX_22Sep2023_v4_231110_181323_1042/JobCluster_3388/Job_3388253.tar.bz2
+WMTimes collected: {'WM_wrapper': 114.0, 'cmsRun1': 109.53393459320068, 'cmsRun1--WMCMSSWSubprocess': 43.89081883430481, 'cmsRun1--TotalJobTime': 40.8089, 'stageOut1': 1.3474843502044678, 'logArch1': 1.009159803390503}
+
+## Higher efficiency example
+Report file: ../llavezzo_Run2023C_NoBPTX_22Sep2023_v4_231110_181323_1042/JobCluster_3392/Job_3392875.tar.bz2
+WMTimes collected: {'WM_wrapper': 4366.0, 'cmsRun1': 2403.6794939041138, 'cmsRun1--WMCMSSWSubprocess': 2324.237240076065, 'cmsRun1--TotalJobTime': 2314.12, 'stageOut1': 1675.252389907837, 'logArch1': 284.4559304714203}
+```
+
+As it can be seen, the overall time for the job in the cases where the efficiency was low was very short compared to the higher efficiency ones, which explains why the efficiency was low. An ES link to one of this jobs is given [HERE](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-12?id=vocms0255.cern.ch%2324713.148%231699808122%231699810635), for reference.
