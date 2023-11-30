@@ -1,6 +1,6 @@
 # WM payload timings on different workflow types
 
-[The following github issue](https://github.com/dmwm/WMCore/issues/11604) added some time metrics at the payload level. This wiki presents work on reading these metrics in different workflows, in order to address: https://github.com/dmwm/WMCore/issues/11746
+This wiki section analyzes different workflow types timing metrics in order to identify potential areas of improvement, in terms of efficiency of the payloads at runtime. [The following github issue](https://github.com/dmwm/WMCore/issues/11604) added some time metrics at the payload level. This is meant to address https://github.com/dmwm/WMCore/issues/11746
 
 ## Some timing related definitions
 
