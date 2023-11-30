@@ -292,3 +292,7 @@ Total Efficiency of cmsRuns totalJobTime vs Wrapper WC Time= 57.92418918918919 %
 Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time = 61.444212939288164 %
 WM_subprocess_eff[cmsRun1] = 94.2711875021053 %
 ```
+
+This case can be seen better in the section below.
+
+##### Efficiency of cmsRun subprocess wallclock time vs CmsRun step wallclock time
