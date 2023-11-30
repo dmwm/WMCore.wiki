@@ -296,3 +296,16 @@ WM_subprocess_eff[cmsRun1] = 94.2711875021053 %
 This case can be seen better in the section below.
 
 ##### Efficiency of cmsRun subprocess wallclock time vs CmsRun step wallclock time
+Here, we can see while most values are above 90% of efficiency, there is a 22% of jobs below that value.
+
+![taskChain_cmsrunSubProcess_vs_Step](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskCHain_eff_cmsrunSubprocess_vs_Step.png)
+
+While looking into a difference comparison of the subprocess time vs the cmsRun step time, we can see the main differences come from the shortest jobs. Most of the 22% remaining jobs come from jobs that less than 200 seconds, and the remaining between the 200-500s range.
+ 
+![taskChain_subprocess_vs_step](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskChain_subprocess_vs_Step.png)
+
+#### Data
+##### Efficiency of SumOfAllSteps vs Wrapper (WC time)
+##### Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess
+##### Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time
+##### Efficiency of cmsRun subprocess wallclock time vs CmsRun step wallclock time
