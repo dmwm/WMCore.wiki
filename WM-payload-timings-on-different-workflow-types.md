@@ -375,3 +375,16 @@ ES links to the jobs above are [HERE](https://es-cms.cern.ch/dashboards/app/disc
 ### Conclusions
 
 #### ReReco
+Overall, the efficiency for these kind of workflows is high. The jobs that tend to have lower efficiency are short in nature. E.g.: cleanup or logCollect jobs.
+
+For cmsRun jobs, there are some cases where the TotalJobTime value coming from CMSSW is significantly different to the subprocess call wallclock time. The analysis section provides links to some of these cases. Besides the Elastic Search links, please note the tarballs for all the jobs are also provided in a [gitlab repository](https://gitlab.cern.ch/khurtado/wmcore-issue11746). It is important to note, however, that these were only 3 jobs out of 112 in the sample, representing less than 3% of the sample.
+
+Cases when the time difference between the subprocess call wallclock time and the cmsRun step wallclock time were not trivial were usually related to stageOut was high, or because the jobs were short overall, compared to other cmsRun jobs in the same workflow. It would be good to check whether we do a better job avoid these kind of short cmsRun jobs.  
+   
+#### TaskChain
+
+#### MC
+The conclusions for this sample are pretty similar to the ReReco sample. Example jobs for the TotalJobTime vs Subprocess differences have also been given in the analysis section.
+
+#### DATA
+Conclusions for the data samples are also pretty similar to the ReReco and TaskChain Monte-Carlo samples. One difference noted is that the jobs where the efficiency of the cmsRun step WMCMSSWSubprocess compared to cmsRun step wall clock time, where not as short in nature as with the other 2 workflow cases. ES links have also been provided for these cases, for deeper study. However, these were a minority of jobs (2 jobs out of 124, meaning less than 2% of the cases).
