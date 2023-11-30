@@ -103,6 +103,13 @@ https://github.com/khurtado/wmcore-scripts/tree/main/logs_metricsCollector
 
 ## Analysis
 
+### Workflow tarballs
+All of the tarballs from JobArchiver used for this study can be found in the following repository.
+
+https://gitlab.cern.ch/khurtado/wmcore-issue11746.git
+
+These tarballs have the condor logfiles, wmagent logfile and the report used to collect the metrics.
+
 ### ReReco
 From the [logfiles](https://github.com/khurtado/wmcore-scripts/tree/main/logs_metricsCollector/rereco), we can see:
 
@@ -366,3 +373,5 @@ Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time = 83.83746840
 ES links to the jobs above are [HERE](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-21?id=vocms0255.cern.ch%2335246.17%231700568841%231700576474) and [HERE](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-21?id=vocms0255.cern.ch%2335954.130%231700602307%231700603976).
 
 ### Conclusions
+
+#### ReReco
