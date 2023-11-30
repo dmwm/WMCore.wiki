@@ -61,6 +61,11 @@ This value compares (for a single cmsRun step) the totalJobTime vs the subproces
 Eff_cmsRun_vs_wrapper = TotalJobTime[cmsRun1] / WMCMSSWSubprocess[cmsRun1]
 ```
 
+### Efficiency of cmsRun step wallclock time vs subprocess wallclock time
+
+This value will tell us how efficient the subprocess call is, compared to the whole cmsRun executor step, which includes tweaking of the psets, managing job reports, calling condor chirp to inject classads via condor, etc.
+
+
 ### Collecting the metrics for different Workflow types
 
 In order to collect the different timing parameters from the reports, the following [script](https://github.com/khurtado/wmcore-scripts/blob/main/metricsCollector.py) was written and the std output was saved as a log file.
@@ -100,7 +105,7 @@ The logfiles from the workflows above, as well as the script used to get these c
 
 https://github.com/khurtado/wmcore-scripts/tree/main/logs_metricsCollector
 
-## Conclusions
+## Analysis
 
 ### ReReco
 From the [logfiles](https://github.com/khurtado/wmcore-scripts/tree/main/logs_metricsCollector/rereco), we can see:
@@ -168,7 +173,7 @@ From the plots below, you can see most of the time (93% of the time), the fracti
 
 ![Efficiency of all CmsRuns vs Wrapper](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/rereco_eff_allCmsRunsSubprocess_vs_Wrapper.png) 
 
-Most of the cases ranging from 35 to 76% in the plot above came from the fact that other steps  took a good fraction of the overall time. E.g.: For short runtimes (500s or so), the fraction of time we take on logArch became relevant (100s vs 500s). For longer runtimes, the stageOut step was noticed to take considerably longer than usual (maybe due to waiting times while transferring to specific stageout sites).
+Most of the cases ranging from 35 to 76% in the plot above came from the fact that other steps  took a good fraction of the overall time. E.g.: For short runtimes (500s or so), the fraction of time we take on logArch became relevant (100s vs 500s). For longer runtimes, the stageOut step was noticed to take considerably longer than usual (maybe due to waiting times while transferring to specific stageout sites). See below for some examples.
 
 ```
 Report file: ../llavezzo_Run2023D_ParkingDoubleMuonLowMass4_22Sep2023_v2_231110_184109_4096/JobCluster_3443/Job_3443241.tar.bz2
@@ -183,3 +188,4 @@ Report file: ../pdmvserv_Run2017E_SinglePhoton_UL2017_MiniAODv2_BParking_231108_
 WMTimes collected: {'WM_wrapper': 25251.0, 'cmsRun1': 14536.169100284576, 'cmsRun1--WMCMSSWSubprocess': 14459.253759860992, 'cmsRun1--TotalJobTime': 14455.9, 'stageOut1': 10634.352474451065, 'logArch1': 78.751708984375}
 ```
 
+#### 
