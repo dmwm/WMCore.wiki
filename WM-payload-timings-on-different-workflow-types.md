@@ -341,7 +341,7 @@ report_wangz_ACDC0_Run2017C_DoubleEG_UL2017_MiniAODv2_BParking_231127_123135_330
 ##### Efficiency of cmsRun subprocess wallclock time vs CmsRun step wallclock time
 Here, we can see 2 instances below 90% of efficiency in the plots below.
 
-![takChain_DATA_subprocess_vs_Step](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskCHain_eff_cmsrunSubprocess_vs_Step.png)
+![takChain_DATA_subprocess_vs_Step](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskCHain_DATA_eff_cmsrunSubprocess_vs_Step.png)
 
 Both jobs come from the same workflow and the log output for these two jobs are shown below:
 ```
