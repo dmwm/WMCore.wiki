@@ -264,3 +264,4 @@ Some ES links are provided here, to facilitate further study on these cases.
 - [Example 1](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-18?id=vocms0255.cern.ch%2330950.64%231700303469%231700305640): 25% eff
 - [Example 2](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-19?id=vocms0255.cern.ch%2331738.10%231700356231%231700404199) : 52% eff
  
+##### Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time
