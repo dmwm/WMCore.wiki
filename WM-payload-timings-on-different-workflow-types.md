@@ -306,6 +306,36 @@ While looking into a difference comparison of the subprocess time vs the cmsRun 
 
 #### Data
 ##### Efficiency of SumOfAllSteps vs Wrapper (WC time)
+From the plots below, we can see most of the efficiency values are above 90%. The low efficiencies are related to cleanup jobs and logCollect jobs, just like in MC. 
+
+![taskChain_DATA_allSteps_vs_wrapper](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskChain_DATA_allsteps_vs_wrapper.png)
+
 ##### Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess
+In the plot shown here, we have a sample of 124 jobs. Only 1 job showed an efficiency of 72%, while all the others were above 97%.
+
+![taskChain_DATA_TotalJobTime_vs_Subprocess](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskChain_DATA_eff_cmsRun_TotalJobTime_vs_Subprocess.png)
+
+A link to ES for this job for further study is given [HERE](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-21?id=vocms0255.cern.ch%2335246.17%231700568841%231700576474).
+```
+Report file: ../llavezzo_Run2018D_EGamma_UL2018_MiniAODv2_BParking_231110_181620_6338/JobCluster_5283/Job_5283658.tar.bz2
+WMTimes collected: {'WM_wrapper': 7490.0, 'cmsRun1': 7375.417013645172, 'cmsRun1--WMCMSSWSubprocess': 6279.426383733749, 'cmsRun1--TotalJobTime': 4542.21, 'stageOut1': 70.99716591835022, 'logArch1': 6.831843614578247}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 99.50929269930708 %
+- cmsRun metrics
+[cmsRun1] Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess = 72.33479178553885
+```
+
 ##### Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time
+Similarly to the MC sample, lower efficiencies in this plot are due to stageOut taking more time than usual. 
+
+![taskchain_DATA_allcmsRunSubProcess_vs_wrapper](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskChain_DATA_eff_allCmsRunsSubprocess_vs_Wrapper.png)
+
+E.g.:
+
+```
+report_llavezzo_Run2018D_EGamma_UL2018_MiniAODv2_BParking_231110_181620_6338.log-WMTimes collected: {'WM_wrapper': 1367.0, 'cmsRun1': 1264.3834400177002, 'cmsRun1--WMCMSSWSubprocess': 867.3605029582977, 'cmsRun1--TotalJobTime': 855.822, 'stageOut1': 76.51324915885925, 'logArch1': 5.776108264923096}
+report_llavezzo_Run2018D_EGamma_UL2018_MiniAODv2_BParking_231110_181620_6338.log-WMTimes collected: {'WM_wrapper': 32826.0, 'cmsRun1': 21273.21157360077, 'cmsRun1--WMCMSSWSubprocess': 21247.9164583683, 'cmsRun1--TotalJobTime': 21241.4, 'stageOut1': 11535.634029865265, 'logArch1': 15.468370199203491}
+report_llavezzo_Run2018D_EGamma_UL2018_MiniAODv2_BParking_231110_181620_6338.log-WMTimes collected: {'WM_wrapper': 1751.0, 'cmsRun1': 1417.1688244342804, 'cmsRun1--WMCMSSWSubprocess': 1383.9444105625153, 'cmsRun1--TotalJobTime': 1381.83, 'stageOut1': 328.7733759880066, 'logArch1': 1.9666128158569336}
+report_wangz_ACDC0_Run2017C_DoubleEG_UL2017_MiniAODv2_BParking_231127_123135_330.log-WMTimes collected: {'WM_wrapper': 1982.0, 'cmsRun1': 1694.0372014045715, 'cmsRun1--WMCMSSWSubprocess': 1656.2802696228027, 'cmsRun1--TotalJobTime': 1654.08, 'stageOut1': 283.81210827827454, 'logArch1': 1.5475115776062012}
+```
+
 ##### Efficiency of cmsRun subprocess wallclock time vs CmsRun step wallclock time
