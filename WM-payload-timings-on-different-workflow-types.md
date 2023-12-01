@@ -218,7 +218,7 @@ Report file: ../llavezzo_Run2023C_NoBPTX_22Sep2023_v4_231110_181323_1042/JobClus
 WMTimes collected: {'WM_wrapper': 4366.0, 'cmsRun1': 2403.6794939041138, 'cmsRun1--WMCMSSWSubprocess': 2324.237240076065, 'cmsRun1--TotalJobTime': 2314.12, 'stageOut1': 1675.252389907837, 'logArch1': 284.4559304714203}
 ```
 
-As it can be seen, the overall time for the job in the cases where the efficiency was low was very short compared to the higher efficiency ones, which explains why the efficiency was low. An ES link to one of this jobs is given [HERE](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-12?id=vocms0255.cern.ch%2324713.148%231699808122%231699810635), for reference.
+As it can be seen, the overall time for the job in the cases where the efficiency was low was very short compared to the higher efficiency ones, which explains why the efficiency was low. These are Merge jobs. An ES link to one of these jobs is given [HERE](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-12?id=vocms0255.cern.ch%2324713.148%231699808122%231699810635), for reference.
 
 ### TaskChain
 
@@ -250,7 +250,7 @@ Here, we can see about 60% of the jobs had an efficiency of 95% or above, whith 
 
 ![eff_cmsrunTotalJobTime_vs_subprocess](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskChain_eff_cmsRun_TotalJobTime_vs_Subprocess.png)
 
-These low values come from the [same workflow](https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_task_TOP-RunIISummer15wmLHEGS-00641__v1_T_231113_190859_2952), Here is the output of some of these jobs:
+These low values come from the [same workflow](https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_task_TOP-RunIISummer15wmLHEGS-00641__v1_T_231113_190859_2952) and are RECO jobs. Here is the output of some of these jobs:
 
 ```
 Report file: ../pdmvserv_task_TOP-RunIISummer15wmLHEGS-00641__v1_T_231113_190859_2952/JobCluster_4523/Job_4523845.tar.bz2
@@ -266,7 +266,7 @@ Efficiency of SumOfAllSteps vs Wrapper (WC time) = 99.75384402298528 %
 [cmsRun1] Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess = 52.409601919360185
 ```
 
-Some ES links are provided here, to facilitate further study on these cases.
+Some ES links are provided here, to facilitate further study on these cases. 
 
 - [Example 1](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-18?id=vocms0255.cern.ch%2330950.64%231700303469%231700305640): 25% eff
 - [Example 2](https://es-cms.cern.ch/dashboards/app/discover#/doc/d2ea6f80-d2e0-11ed-bdae-e3cf8c07f2fc/cms-2023-11-19?id=vocms0255.cern.ch%2331738.10%231700356231%231700404199) : 52% eff
@@ -350,7 +350,7 @@ Here, we can see 2 instances below 90% of efficiency in the plots below.
 
 ![takChain_DATA_subprocess_vs_Step](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskCHain_DATA_eff_cmsrunSubprocess_vs_Step.png)
 
-Both jobs come from the same workflow and the log output for these two jobs are shown below:
+Both jobs come from the same workflow and are Merge jobs. The log output for these two jobs are shown below:
 ```
 Report file: ../llavezzo_Run2018D_EGamma_UL2018_MiniAODv2_BParking_231110_181620_6338/JobCluster_5448/Job_5448976.tar.bz2
 WMTimes collected: {'WM_wrapper': 1367.0, 'cmsRun1': 1264.3834400177002, 'cmsRun1--WMCMSSWSubprocess': 867.3605029582977, 'cmsRun1--TotalJobTime': 855.822, 'stageOut1': 76.51324915885925, 'logArch1': 5.776108264923096}
