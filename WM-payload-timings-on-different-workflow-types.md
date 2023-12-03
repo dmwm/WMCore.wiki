@@ -307,7 +307,7 @@ Here, we can see while most values are above 90% of efficiency, there is a 22% o
 
 ![taskChain_cmsrunSubProcess_vs_Step](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskCHain_eff_cmsrunSubprocess_vs_Step.png)
 
-While looking into a difference comparison of the subprocess time vs the cmsRun step time, we can see the main differences come from the shortest jobs. Most of the 22% remaining jobs come from jobs that less than 200 seconds, and the remaining between the 200-500s range.
+While looking into a difference comparison of the subprocess time vs the cmsRun step time, we can see the main differences come from the shortest jobs. Most of the 22% remaining jobs come from jobs that ran for less than 200 seconds, and the remaining between the 200-500s range.
  
 ![taskChain_subprocess_vs_step](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskChain_subprocess_vs_Step.png)
 
