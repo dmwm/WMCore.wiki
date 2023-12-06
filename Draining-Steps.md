@@ -4,6 +4,15 @@ When an agent is set to drain mode, this is what happens:
 * it maximizes the pending slots for all sites, as if there was a single agent connected to the same team (normally pending thresholds are distributed among the agents sharing the same team).
 
 # How to drain an agent
+In short perform the following steps:
+1. log into your agent
+2. execute the following command:
+```
+agentExtraConfig='{"UserDrainMode":true}'
+$manage execute-agent wmagent-upload-config $agentExtraConfig
+```
+and it will put agent into the drain mode. For more details please keep reading further.
+
 Set the agent to drain mode via reqmgr_aux agent document:
 ```
 "UserDrainMode": True
