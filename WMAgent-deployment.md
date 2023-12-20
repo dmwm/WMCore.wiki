@@ -200,13 +200,12 @@ Before executing the command check for the correct versions of:
 Take those from the previous wmagent config file, and run:
 
 ```
-depTag='HG2002h'
 agentTag='1.3.0'
 teamName=$(grep -i teamName config.py.$(date -I)|awk '{print $3}') && teamName=${teamName#\'} && teamName=${teamName%\'}
 agentNumber=$(grep -i agentNumber config.py.$(date -I)|awk '{print $3}')
 centServ=$(grep -i ReqMgr2ServiceURL config.py.$(date -I)|awk '{print $3}'); centServ=${centServ##*//} ;centServ=${centServ%%/*}
 
-sh deploy-wmagent.sh -w $agentTag -d $depTag -t $teamName -n $agentNumber |tee -a /data/srv/deployment.log.$(date -I) 
+sh deploy-wmagent.sh -w $agentTag -t $teamName -n $agentNumber |tee -a /data/srv/deployment.log.$(date -I) 
 ```
 
 Or in case we need a patched deployment:
