@@ -90,6 +90,16 @@ For TaskChain workflows, the following list was used:
   - https://cmsweb.cern.ch/reqmgr2/fetch?rid=wjang_task_BTV-Run3Summer22EENanoAODv12-00066__v1_T_231123_063631_3603
   - https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_task_BTV-Run3Summer23BPixNanoAODv12-00061__v1_T_231123_092447_8304
 
+#### StepChain
+- MC 
+  - https://cmsweb.cern.ch/reqmgr2/fetch?rid=cmsunified_task_GEN-Run3Summer22EEwmLHEGS-00551__v1_T_231220_062740_9436
+  - https://cmsweb.cern.ch/reqmgr2/fetch?rid=cmsunified_task_GEN-Run3Summer22wmLHEGS-00675__v1_T_231220_062502_4314
+  - https://cmsweb.cern.ch/reqmgr2/fetch?rid=cmsunified_task_GEN-Run3Summer23BPixwmLHEGS-00396__v1_T_231220_063047_9133
+  - https://cmsweb.cern.ch/reqmgr2/fetch?rid=cmsunified_task_GEN-Run3Summer23wmLHEGS-00410__v1_T_231220_062854_6990
+  - https://cmsweb.cern.ch/reqmgr2/fetch?rid=cmsunified_task_GEN-Run3Summer23wmLHEGS-00411__v1_T_231220_062726_3618
+  - https://cmsweb.cern.ch/reqmgr2/fetch?rid=haozturk_task_BPH-GenericGSmearS-00004__v1_T_231219_141016_1739
+
+
 ## Results
 
 The logfiles from the workflows above, as well as the script used to get these can be found in:
@@ -220,7 +230,6 @@ As it can be seen, the overall time for the job in the cases where the efficienc
 #### MonteCarlo
 This section will take a look at all the MonteCarlo workflows gathered for this study, which includes all physics type jobs, hence some of them won't require any input data (e.g.: GS) and some others will. 
 
-
 ##### Efficiency of SumOfAllSteps vs Wrapper (WC time)
 
 The plot below shows the efficiency values for this sample for all jobs (cmsRun or not). About 92% of the sample had an efficiency of 95% or above. The other 8% of the jobs show efficiency that go as low as 1% to 90+%.  
@@ -306,7 +315,19 @@ While looking into a difference comparison of the subprocess time vs the cmsRun 
  
 ![taskChain_subprocess_vs_step](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/taskChain_subprocess_vs_Step.png)
 
+#### StepChain
 
+This section will study MC samples, which esentially execute multiple cmsRuns within the same job. Note Merge jobs also depend on cmsRun, so some cmsRun1 executions may be coming from Merge jobs.
+
+##### Efficiency of SumOfAllSteps vs Wrapper (WC time)
+
+
+
+##### Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess
+
+##### Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time
+
+##### Efficiency of cmsRun subprocess wallclock time vs CmsRun step wallclock time
 
 ### Conclusions
 
@@ -325,3 +346,5 @@ Cases when the time difference between the subprocess call wallclock time and th
 #### TaskChain
 
 The conclusions for this sample are similar to the ReReco sample. Example jobs for the TotalJobTime vs Subprocess differences have also been given in the analysis section. Note some RECO jobs were also noted to have low efficiency in this case. 
+
+#### StepChain
