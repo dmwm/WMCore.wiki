@@ -321,9 +321,31 @@ This section will study MC samples, which esentially execute multiple cmsRuns wi
 
 ##### Efficiency of SumOfAllSteps vs Wrapper (WC time)
 
+Here, we can see about 64% of the jobs have an efficiency greater or equal to 99%. Another 31% of jobs are above 90% and only 90 out of 2302 jobs are below 90%. These low efficiency jobs are coming from cleanup jobs.
 
+![stepchain_eff_allsteps_vs_wrapper](https://github.com/khurtado/wmcore-scripts/blob/main/plots_metricsCollector/stepchain_eff_allsteps_vs_wrapper.png)
+
+The examples below show 3 different cleanup jobs showing these low efficiencies coming from cleanup jobs and can be as low as e.g.: 20% or as high as 92%, depending on the length of the job. There seems to be a 1-3 seconds extra time from the wrapper, so very short jobs (e.g.: less than 5 seconds) are affected the most in terms of efficiency values.
+
+```
+Report file: workflows/cmsunified_task_GEN-Run3Summer22EEwmLHEGS-00551__v1_T_231220_062740_9436/JobCluster_8874/Job_8874970.tar.bz2
+WMTimes collected: {'WM_wrapper': 33.0, 'cleanupUnmergedMINIAODSIMoutput': 30.560307264328003}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 92.60699171008486 %
+- cmsRun metrics
+---------------------------------
+Report file: workflows/cmsunified_task_GEN-Run3Summer22EEwmLHEGS-00551__v1_T_231220_062740_9436/JobCluster_8874/Job_8874665.tar.bz2
+WMTimes collected: {'WM_wrapper': 3.0, 'cleanupUnmergedNANOEDMAODSIMoutput': 0.6350774765014648}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 21.169249216715492 %
+- cmsRun metrics
+---------------------------------
+Report file: workflows/cmsunified_task_GEN-Run3Summer22EEwmLHEGS-00551__v1_T_231220_062740_9436/JobCluster_8874/Job_8874971.tar.bz2
+WMTimes collected: {'WM_wrapper': 2.0, 'cleanupUnmergedMINIAODSIMoutput': 0.8139863014221191}
+Efficiency of SumOfAllSteps vs Wrapper (WC time) = 40.69931507110596 %
+```
 
 ##### Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess
+
+
 
 ##### Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time
 
