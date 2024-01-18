@@ -345,7 +345,13 @@ Efficiency of SumOfAllSteps vs Wrapper (WC time) = 40.69931507110596 %
 
 ##### Efficiency of cmsRun step TotalJobTime vs WMCMSSWSubprocess
 
+The plot below shows that cmsRun step TotalJobTime compared to its WMCMSSWSubprocess counter part. Here, merge jobs that run cmsRun executables are also included. From there, you can see the number of merge jobs is greater than the number of MC processing related cmsRuns and their efficiencies vary way more than the rest.
 
+![stepchain_eff_cmsRun_TotalJobTime_vs_Subprocess](https://raw.githubusercontent.com/khurtado/wmcore-scripts/main/plots_metricsCollector/stepchain_eff_cmsRun_TotalJobTime_vs_Subprocess.png)
+
+The plot below excludes these merge jobs. From here, you can see efficiencies are between 95-100%. It is interesting to note though, how cmsRun1-3 tend to have higher efficiencies (+99%) whole cmsRun4 jobs are around 97-98% and cmsRun5 jobs around 95-96%. cmsRun4 jobs represent miniAOD processing jobs while cmsRun5 represent NanoAOD processing jobs.
+
+![stepchain_eff_cmsRun_TotalJobTime_vs_Subprocess_nomergejobs](https://raw.githubusercontent.com/khurtado/wmcore-scripts/main/plots_metricsCollector/stepchain_eff_cmsRun_TotalJobTime_vs_Subprocess_nomergejobs.png)
 
 ##### Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time
 
