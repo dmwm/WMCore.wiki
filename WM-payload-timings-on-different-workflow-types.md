@@ -361,7 +361,13 @@ Here, we see about 4% of jobs have efficiencies below 75% (73 out of 1621 jobs) 
 
 ##### Efficiency of cmsRun subprocess wallclock time vs CmsRun step wallclock time
 
+The first plot shows all of the cmsRun related jobs, including merge jobs, which are the majority in terms of numbers. Merge jobs are also the ones where efficiency varies the most.
 
+![stepchain_eff_cmsrunSubprocess_vs_Step](https://raw.githubusercontent.com/khurtado/wmcore-scripts/main/plots_metricsCollector/stepchain_eff_cmsrunSubprocess_vs_Step.png)
+
+The second plot excludes such merge jobs. Here, we see cmsRun1 is the best efficiency values, above 95%. cmsRun2 and cmsRun3 jobs are above 85%, while cmsRun4 and cmsRun5 are between 60 to 90% in terms of efficiency. Again, here: cmsRun4 and cmsRun5 are miniAOD and NanoAOD jobs.
+
+![stepchain_eff_cmsrunSubprocess_vs_Step_nomergejobs](https://raw.githubusercontent.com/khurtado/wmcore-scripts/main/plots_metricsCollector/stepchain_eff_cmsrunSubprocess_vs_Step_nomergejobs.png)
 
 ### Conclusions
 
