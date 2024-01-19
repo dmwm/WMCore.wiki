@@ -355,7 +355,13 @@ The plot below excludes these merge jobs. From here, you can see efficiencies ar
 
 ##### Total Efficiency of cmsRuns SubProcess WC Times vs Wrapper WC Time
 
+Here, we see about 4% of jobs have efficiencies below 75% (73 out of 1621 jobs) and another 27% of jobs from 75-90% range. These are all Merge jobs and cleanup jobs. All of the cmsRun processing related jobs were in the 90-100% range.
+
+![stepchain_eff_allCmsRunsSubprocess_vs_Wrapper](https://raw.githubusercontent.com/khurtado/wmcore-scripts/main/plots_metricsCollector/stepchain_eff_allCmsRunsSubprocess_vs_Wrapper.png)
+
 ##### Efficiency of cmsRun subprocess wallclock time vs CmsRun step wallclock time
+
+
 
 ### Conclusions
 
