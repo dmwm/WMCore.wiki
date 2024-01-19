@@ -388,3 +388,6 @@ Cases when the time difference between the subprocess call wallclock time and th
 The conclusions for this sample are similar to the ReReco sample. Example jobs for the TotalJobTime vs Subprocess differences have also been given in the analysis section. Note some RECO jobs were also noted to have low efficiency in this case. 
 
 #### StepChain
+Similarly to the other types (ReReco/TaskChain), cleanup and merge jobs tend to be the jobs with wider range of efficiencies and the ones that have the lowest efficiencies. This is in part due to many of them being short in nature.
+
+When comparing TotalJobTime vs Subprocess times, it is interesting to see MiniAOD and NanoAOD jobs have lower efficiencies than the previous  steps (GEN/SIM, DIGI, RECO) and this is also true when comparing the subprocess wallclock times vs the cmsRun step wallclock times. Further study on these two steps in order to understand the reason would be beneficial.
