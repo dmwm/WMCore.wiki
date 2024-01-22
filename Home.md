@@ -1,6 +1,5 @@
-Welcome to the WMCore wiki, powered by GitHub.
 
-$${\color{red}\huge This \space pages \space are \space obsolete.\space We\space have\space migrated\space WMCore\space documentation\space to\space CERN\space gitlab\space server.}$$
+$${\color{red}\huge This \space pages \space are \space obsolete.\space We\space have\space migrated\space WMCore\space documentation\space to\space CERN\space server.}$$
 
 ## New documentation URL: https://cms-wmcore.docs.cern.ch/
 
