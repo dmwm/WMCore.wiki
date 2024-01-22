@@ -1,5 +1,9 @@
 Welcome to the WMCore wiki, powered by GitHub.
 
+$${\color{red}\huge This \space pages \space are \space obsolete.\space We\space have\space migrated\space WMCore\space documentation\space to\space CERN\space gitlab\space server.}$$
+
+## New documentation URL: https://cms-wmcore.docs.cern.ch/
+
 # Introduction
 
 This wiki is meant to provide a description as complete as possible of the different applications of the Workflow Management system (ReqMgr2, WMStats, GlobalWorkQueue, WMAgent) on what they do and how they do it. (WMCore library is also used for other applications, [DBS](https://github.com/dmwm/DBS/),[CRABServer](https://github.com/dmwm/CRABServer) 
