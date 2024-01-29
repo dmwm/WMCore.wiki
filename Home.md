@@ -1,8 +1,9 @@
 
-$${\color{red}\huge These \space pages \space are \space obsolete.\space We\space have\space migrated\space WMCore\space documentation\space to\space CERN\space server.}$$
+$${\color{red}\huge These \space pages \space are \space obsolete.\space We\space have\space migrated\space WMCore\space documentation\space to\space CERN\space Gitlab.}$$
 
-## New documentation URL: https://cms-wmcore.docs.cern.ch/
-### New repository URL: https://gitlab.cern.ch/dmwm/wmcore-docs
+**New documentation URL:** https://cms-wmcore.docs.cern.ch/
+
+*** 
 
 # Introduction
 
